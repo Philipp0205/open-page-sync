@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
@@ -16,6 +17,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 class MainActivity : ComponentActivity() {
     private val vm: LibraryViewModel by viewModels()
+    private val syncVm: SyncViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,6 +30,7 @@ class MainActivity : ComponentActivity() {
                 if (uri != null) vm.picked(uri, isFolder = true)
             }
             val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+            val syncing by syncVm.isOpen.collectAsStateWithLifecycle()
 
             val actions = remember {
                 LibraryActions(
@@ -42,11 +45,16 @@ class MainActivity : ComponentActivity() {
                     },
                     onPause = vm::pause,
                     onDelete = vm::delete,
-                    onSync = vm::sync,
+                    onSync = syncVm::open,
                     onMessageShown = vm::messageShown,
                 )
             }
-            MaterialTheme { LibraryScreen(state, actions) }
+            MaterialTheme {
+                if (syncing) {
+                    BackHandler { syncVm.close() }
+                    SyncRoute(syncVm, onBack = syncVm::close)
+                } else LibraryScreen(state, actions)
+            }
         }
     }
 

@@ -20,7 +20,7 @@ for step in test test-app lint assemble screenshots; do
     test-app) cmd=(./gradlew :app:testDebugUnitTest) ;;
     lint) cmd=(./gradlew :app:lintDebug) ;;
     assemble) cmd=(./gradlew :app:assembleDebug) ;;
-    screenshots) cmd=(./gradlew :app:recordRoborazziDebug --tests '*LibraryScreenshotTest*') ;;
+    screenshots) cmd=(./gradlew :app:recordRoborazziDebug --tests '*ScreenshotTest*') ;;
   esac
   if "${cmd[@]}" >"$log" 2>&1; then
     echo "ok   $step  $(( $(date +%s) - start ))s"

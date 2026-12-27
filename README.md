@@ -6,7 +6,14 @@ it works with your own drm-free audiobook files (m4b, mp3, or a folder of files)
 
 ## status
 
-slice 1 is in: the android app (`:app`) can import an audiobook, download the vosk model for its language, and transcribe it in the background into the word index that the `:matcher` module searches. the plan is in [docs/brief.md](docs/brief.md). not built yet: camera and ocr, the media session handoff, and the reverse (audio to page) view. the "sync" button is a placeholder.
+slice 1 and slice 2 are in. slice 1: the android app (`:app`) imports an audiobook, downloads the vosk model for its language, and transcribes it in the background into the word index that the `:matcher` module searches. slice 2: the "sync" button of a transcribed book opens the camera (or an image picker), reads the page with tesseract on the device, matches it and hands the result to the audiobook player you already use. the plan is in [docs/brief.md](docs/brief.md). not built yet: the reverse (audio to page) view.
+
+slice 2 in detail:
+- camera (camerax) with a runtime permission rationale and a denied state, plus "pick image" through the photo picker (no storage permission), so e-reader screenshots work.
+- ocr: tesseract4android behind a small `OcrEngine` interface. the eng/deu traineddata for the book's language is downloaded once from tessdata_fast into `filesDir/tessdata` (language allowlist, `.part` file renamed when complete, progress and retry). together with the vosk model this is the only network use; photos and text are never uploaded. photos are downscaled, rotated upright from exif, read at line level, page-filtered and matched, all off the main thread.
+- results: up to 8 candidates with time (h:mm:ss), score and a transcript snippet. a no-match state offers another photo or an image. the result screen shows "audio is at x, page is at y" with the difference, and "jump audio here" seeks the player only when you tap it.
+- player handoff: no player of our own. the position is read, and seeks are sent, through the active media session. this needs notification access (an onboarding screen explains why and opens the settings; results still show without it). the session is picked by title/album against the book, or you choose. for multi-file books the position is mapped to book time from the chapter the session names, and the assumption used is shown.
+- matcher: the reported start is now the start of the chain of matches in page order (spike misses were 15-25 s early because stray matches pulled it earlier), german compound splits/joins are matched in both directions, and 8 candidates are returned. spike hit rates (within 15 s of the first sentence, top-1): en 17/20 to 20/20, de 11/18 to 15/18 (16/18 with the page filter).
 
 slice 1 in detail:
 - library screen: add a single m4b/mp3/m4a file or a folder of chapter files (storage access framework, chapters in natural order), pick english or german per book (default from the device language), see the transcription status and progress, start, pause and delete.
@@ -22,7 +29,7 @@ needs jdk 21 and the android sdk (`ANDROID_HOME`, or `sdk.dir` in `local.propert
 scripts/check.sh                  # matcher tests, app unit tests, lint, debug build, screenshots
 ```
 
-the screenshot tests (roborazzi, on the jvm) write the library screen in its states to `app/screenshots/`.
+the screenshot tests (roborazzi, on the jvm) write the library and sync screens in their states to `app/screenshots/`.
 
 ## credit
 
