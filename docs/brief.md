@@ -133,3 +133,16 @@ out:
 5. screenshots for prs: software emulator, jvm screenshot tests, or his phone?
 6. minimum android version? proposal: android 8 (api 26).
 7. reverse direction in v1, or after page-to-audio works?
+
+## decisions (philipp, 2026-12-27)
+
+- ocr: tesseract. compare with ml kit in the spike if it can run on the box.
+- the reverse direction (audio to page) is in v1.
+- no player of our own, see player handoff.
+
+## player handoff
+
+- the app has no player of its own. it reads the current position and seeks through android mediasession / mediacontroller, which needs notification listener access that the user grants in system settings.
+- the player must be playing the same local file (or files) the app transcribed. the app matches the active session by title and metadata against its library. if it cannot tell which book is playing, it asks the user to pick the book instead of guessing.
+- seeking happens only when the user taps a match.
+- the reverse direction uses the position read from the player's session, then shows the transcript snippet around it and the book percent.
