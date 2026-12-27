@@ -8,14 +8,19 @@ if [ ! -f settings.gradle.kts ] && [ ! -f settings.gradle ]; then
   exit 1
 fi
 
-# steps: jvm unit tests (matcher), then the matcher cli install (compiles main + builds the start scripts).
-# lint and the android debug build come back with the android module.
-for step in test build; do
+export ANDROID_HOME="${ANDROID_HOME:-/home/box/android-sdk}"
+
+# steps: matcher jvm tests, app jvm unit tests, android lint, debug apk, then the roborazzi screenshot
+# tests in record mode (writes app/screenshots/*.png). the matcher cli start scripts are built as well.
+for step in test test-app lint assemble screenshots; do
   log="/tmp/check-$(basename "$PWD")-${step}.log"
   start=$(date +%s)
   case "$step" in
-    test) cmd=(./gradlew test) ;;
-    build) cmd=(./gradlew installDist) ;;
+    test) cmd=(./gradlew :matcher:test :matcher:installDist) ;;
+    test-app) cmd=(./gradlew :app:testDebugUnitTest) ;;
+    lint) cmd=(./gradlew :app:lintDebug) ;;
+    assemble) cmd=(./gradlew :app:assembleDebug) ;;
+    screenshots) cmd=(./gradlew :app:recordRoborazziDebug --tests '*LibraryScreenshotTest*') ;;
   esac
   if "${cmd[@]}" >"$log" 2>&1; then
     echo "ok   $step  $(( $(date +%s) - start ))s"

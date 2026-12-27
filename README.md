@@ -6,7 +6,23 @@ it works with your own drm-free audiobook files (m4b, mp3, or a folder of files)
 
 ## status
 
-design phase. there is no app code yet. the plan is in [docs/brief.md](docs/brief.md), and it needs philipp's ok before implementation starts.
+slice 1 is in: the android app (`:app`) can import an audiobook, download the vosk model for its language, and transcribe it in the background into the word index that the `:matcher` module searches. the plan is in [docs/brief.md](docs/brief.md). not built yet: camera and ocr, the media session handoff, and the reverse (audio to page) view. the "sync" button is a placeholder.
+
+slice 1 in detail:
+- library screen: add a single m4b/mp3/m4a file or a folder of chapter files (storage access framework, chapters in natural order), pick english or german per book (default from the device language), see the transcription status and progress, start, pause and delete.
+- the vosk small model (english or german) is downloaded once on first use. that download is the only network use.
+- transcription runs as a work manager foreground job. audio is decoded with MediaCodec one buffer at a time, resampled to 16 kHz mono with a drift-free cumulative resampler, recognized by vosk with word timestamps, and stored in one sqlite fts4 index per book. it resumes from the last stored word after a pause or a kill.
+
+## build
+
+needs jdk 21 and the android sdk (`ANDROID_HOME`, or `sdk.dir` in `local.properties`). use the wrapper only:
+
+```
+./gradlew :app:assembleDebug      # debug apk
+scripts/check.sh                  # matcher tests, app unit tests, lint, debug build, screenshots
+```
+
+the screenshot tests (roborazzi, on the jvm) write the library screen in its states to `app/screenshots/`.
 
 ## credit
 
