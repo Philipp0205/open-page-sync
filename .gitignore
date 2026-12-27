@@ -1,0 +1,12 @@
+.gradle/
+build/
+.kotlin/
+*.class
+*.wav
+*.mp3
+*.m4b
+*.db
+local.properties
+.venv/
+__pycache__/
+spike/work/

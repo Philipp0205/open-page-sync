@@ -8,14 +8,14 @@ if [ ! -f settings.gradle.kts ] && [ ! -f settings.gradle ]; then
   exit 1
 fi
 
-# planned steps once the gradle project exists: unit tests (jvm matcher), lint, assembleDebug
-for step in test lint assemble; do
+# steps: jvm unit tests (matcher), then the matcher cli install (compiles main + builds the start scripts).
+# lint and the android debug build come back with the android module.
+for step in test build; do
   log="/tmp/check-$(basename "$PWD")-${step}.log"
   start=$(date +%s)
   case "$step" in
-    test) cmd=(./gradlew testDebugUnitTest) ;;
-    lint) cmd=(./gradlew lintDebug) ;;
-    assemble) cmd=(./gradlew assembleDebug) ;;
+    test) cmd=(./gradlew test) ;;
+    build) cmd=(./gradlew installDist) ;;
   esac
   if "${cmd[@]}" >"$log" 2>&1; then
     echo "ok   $step  $(( $(date +%s) - start ))s"
