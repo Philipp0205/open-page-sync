@@ -1,0 +1,59 @@
+package org.openpagesync.app
+
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+
+class MainActivity : ComponentActivity() {
+    private val vm: LibraryViewModel by viewModels()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            val state by vm.state.collectAsStateWithLifecycle()
+            val pickFile = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+                if (uri != null) vm.picked(uri, isFolder = false)
+            }
+            val pickFolder = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+                if (uri != null) vm.picked(uri, isFolder = true)
+            }
+            val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+
+            val actions = remember {
+                LibraryActions(
+                    onAddFile = { pickFile.launch(arrayOf("audio/*", "application/octet-stream")) },
+                    onAddFolder = { pickFolder.launch(null) },
+                    onLanguageChange = vm::setLanguage,
+                    onConfirmImport = vm::confirmImport,
+                    onCancelImport = vm::cancelImport,
+                    onStart = { id ->
+                        requestNotificationPermission(askNotifications::launch)
+                        vm.start(id)
+                    },
+                    onPause = vm::pause,
+                    onDelete = vm::delete,
+                    onSync = vm::sync,
+                    onMessageShown = vm::messageShown,
+                )
+            }
+            MaterialTheme { LibraryScreen(state, actions) }
+        }
+    }
+
+    /** Android 13+ needs a runtime grant to show the progress notification; transcription runs without it. */
+    private fun requestNotificationPermission(launch: (String) -> Unit) {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+}
