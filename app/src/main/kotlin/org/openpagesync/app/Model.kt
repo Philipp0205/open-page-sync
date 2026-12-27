@@ -36,6 +36,8 @@ data class Book(
     val failReason: String? = null,
     /** The uri the user picked (file or folder); its persisted read grant is released on delete. */
     val sourceUri: String = "",
+    /** Optional number of pages of the paper book, for the "about page N of M" estimate. */
+    val pageCount: Int? = null,
 ) {
     val totalMs: Long get() = files.sumOf { it.durationMs }
 

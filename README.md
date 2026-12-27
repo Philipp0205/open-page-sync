@@ -6,7 +6,12 @@ it works with your own drm-free audiobook files (m4b, mp3, or a folder of files)
 
 ## status
 
-slice 1 and slice 2 are in. slice 1: the android app (`:app`) imports an audiobook, downloads the vosk model for its language, and transcribes it in the background into the word index that the `:matcher` module searches. slice 2: the "sync" button of a transcribed book opens the camera (or an image picker), reads the page with tesseract on the device, matches it and hands the result to the audiobook player you already use. the plan is in [docs/brief.md](docs/brief.md). not built yet: the reverse (audio to page) view.
+slice 1, slice 2 and slice 3 are in. slice 1: the android app (`:app`) imports an audiobook, downloads the vosk model for its language, and transcribes it in the background into the word index that the `:matcher` module searches. slice 2: the "sync" button of a transcribed book opens the camera (or an image picker), reads the page with tesseract on the device, matches it and hands the result to the audiobook player you already use. slice 3: the reverse "where to read" view. the plan is in [docs/brief.md](docs/brief.md).
+
+slice 3 in detail:
+- "where to read" on a book row reads the position of your player through the same media session access as sync (never seeks), maps it to book time (multi-file books: chapter offsets) and shows the words of roughly the last 30 s, ending at the current word, the percent of the book (book duration, or the index audio length as fallback) and, if you set a page count for the book, "about page n of m". a refresh button re-reads the player.
+- the optional page count is set or cleared in a small dialog on that screen and stored in the library json (older libraries load unchanged).
+- without notification access it shows the same onboarding as sync; it also handles no active player, several players to choose from, and a book that is not transcribed yet.
 
 slice 2 in detail:
 - camera (camerax) with a runtime permission rationale and a denied state, plus "pick image" through the photo picker (no storage permission), so e-reader screenshots work.

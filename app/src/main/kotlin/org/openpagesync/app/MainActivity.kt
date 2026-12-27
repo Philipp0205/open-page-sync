@@ -18,6 +18,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 class MainActivity : ComponentActivity() {
     private val vm: LibraryViewModel by viewModels()
     private val syncVm: SyncViewModel by viewModels()
+    private val readVm: WhereToReadViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +32,7 @@ class MainActivity : ComponentActivity() {
             }
             val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
             val syncing by syncVm.isOpen.collectAsStateWithLifecycle()
+            val reading by readVm.isOpen.collectAsStateWithLifecycle()
 
             val actions = remember {
                 LibraryActions(
@@ -46,6 +48,7 @@ class MainActivity : ComponentActivity() {
                     onPause = vm::pause,
                     onDelete = vm::delete,
                     onSync = syncVm::open,
+                    onWhereToRead = readVm::open,
                     onMessageShown = vm::messageShown,
                 )
             }
@@ -53,6 +56,9 @@ class MainActivity : ComponentActivity() {
                 if (syncing) {
                     BackHandler { syncVm.close() }
                     SyncRoute(syncVm, onBack = syncVm::close)
+                } else if (reading) {
+                    BackHandler { readVm.close() }
+                    WhereToReadRoute(readVm, onBack = readVm::close)
                 } else LibraryScreen(state, actions)
             }
         }

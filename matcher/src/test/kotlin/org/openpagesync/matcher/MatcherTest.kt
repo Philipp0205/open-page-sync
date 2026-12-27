@@ -121,4 +121,51 @@ class MatcherTest {
             assertTrue(end.percent < 100.0)
         }
     }
+
+    @Test fun passageEndsAtTheCurrentWordAndCoversThirtySeconds() {
+        WordIndex.build(synthetic()).use { idx ->
+            // word 510 ("harvest" planted at 500 + 10) starts at 204_000 ms
+            val p = Matcher(idx).passageEndingAt(204_000L)
+            assertTrue(p.text.endsWith("lantern harvest"), p.text)
+            assertEquals(204_000L, p.endMs)
+            assertEquals(174_000L, p.startMs) // exactly 30 s back, 75 gaps of 400 ms
+            assertEquals(76, p.wordCount)
+            assertEquals(76, p.text.split(' ').size)
+            assertTrue(!p.text.contains("meadow")) // the word after "now" is not shown
+        }
+    }
+
+    @Test fun passageUsesTheWordStartingAtOrBeforeThePosition() {
+        WordIndex.build(synthetic()).use { idx ->
+            val p = Matcher(idx).passageEndingAt(204_300L)
+            assertEquals(204_000L, p.endMs)
+        }
+    }
+
+    @Test fun passageNearStartIsShortAndAtTheEndStopsAtLastWord() {
+        WordIndex.build(synthetic()).use { idx ->
+            val m = Matcher(idx)
+            val start = m.passageEndingAt(0)
+            assertEquals(1, start.wordCount)
+            assertEquals(0L, start.startMs)
+            val early = m.passageEndingAt(4_000L) // word 10: words 0..10
+            assertEquals(11, early.wordCount)
+            assertEquals(0L, early.startMs)
+            val end = m.passageEndingAt(1_199_600L) // the last word (word 2999)
+            assertEquals(1_199_600L, end.endMs)
+            assertEquals(76, end.wordCount)
+            val past = m.passageEndingAt(10_000_000L) // far past the end: only the last word is within reach
+            assertEquals(1_199_600L, past.endMs)
+            assertEquals(1, past.wordCount)
+        }
+    }
+
+    @Test fun passageIsEmptyBeforeFirstWordOrWithoutWords() {
+        val late = Transcript("en", 10.0, listOf(TranscriptWord("one", 5_000, 5_300), TranscriptWord("two", 5_400, 5_700)))
+        WordIndex.build(late).use { idx ->
+            assertEquals(0, Matcher(idx).passageEndingAt(1_000L).wordCount)
+            assertEquals("one two", Matcher(idx).passageEndingAt(6_000L).text)
+        }
+        WordIndex.build(Transcript("en", 0.0, emptyList())).use { assertEquals("", Matcher(it).passageEndingAt(0).text) }
+    }
 }

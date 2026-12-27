@@ -4,6 +4,9 @@ data class MatchResult(val startMs: Long, val score: Double, val snippet: String
 
 data class ReverseResult(val positionMs: Long, val percent: Double, val snippet: String)
 
+/** Words spoken up to a position: [startMs] is the start of the first word, [endMs] the start of the last one. */
+data class Passage(val startMs: Long, val endMs: Long, val text: String, val wordCount: Int)
+
 class Matcher(
     private val index: WordIndex,
     private val windowMs: Long = 30_000,
@@ -156,5 +159,20 @@ class Matcher(
         val total = index.audioSeconds * 1000.0
         val pct = if (total > 0) (positionMs / total * 100.0).coerceIn(0.0, 100.0) else 0.0
         return ReverseResult(positionMs, pct, words.joinToString(" ") { it.w })
+    }
+
+    /**
+     * Audio to page, "what is being said now": the words spoken in the [lookbackMs] up to and including the word at
+     * [positionMs] (the passage ends at the current word, it is not centered on it). At most [maxWords] words. Empty
+     * text when the index is empty or [positionMs] is before the first word.
+     */
+    fun passageEndingAt(positionMs: Long, lookbackMs: Long = 30_000, maxWords: Int = 150): Passage {
+        if (index.wordCount == 0) return Passage(positionMs, positionMs, "", 0)
+        val end = index.positionAt(positionMs)
+        val last = index.range(end, end).firstOrNull()
+        if (last == null || last.s > positionMs) return Passage(positionMs, positionMs, "", 0)
+        val from = positionMs - lookbackMs
+        val words = index.range(end - maxWords + 1, end).filter { it.s >= from }.ifEmpty { listOf(last) }
+        return Passage(words.first().s, last.s, words.joinToString(" ") { it.w }, words.size)
     }
 }

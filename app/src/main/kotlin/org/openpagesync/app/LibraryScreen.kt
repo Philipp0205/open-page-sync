@@ -53,6 +53,7 @@ class LibraryActions(
     val onPause: (String) -> Unit = {},
     val onDelete: (String) -> Unit = {},
     val onSync: (String) -> Unit = {},
+    val onWhereToRead: (String) -> Unit = {},
     val onMessageShown: () -> Unit = {},
 )
 
@@ -136,6 +137,7 @@ private fun BookCard(book: Book, actions: LibraryActions) {
                     TranscriptionStatus.FAILED -> TextButton(onClick = { actions.onStart(book.id) }) { Text("Retry") }
                 }
                 TextButton(onClick = { actions.onSync(book.id) }, enabled = book.status == TranscriptionStatus.DONE) { Text("Sync") }
+                TextButton(onClick = { actions.onWhereToRead(book.id) }) { Text("Where to read") }
                 TextButton(onClick = { actions.onDelete(book.id) }) { Text("Delete") }
             }
         }
