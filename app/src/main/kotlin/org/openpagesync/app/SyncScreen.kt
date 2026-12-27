@@ -121,7 +121,12 @@ fun SyncScreen(
 }
 
 @Composable
-private fun OnboardingContent(actions: SyncActions) {
+internal fun OnboardingContent(actions: SyncActions) =
+    OnboardingContent(actions.onOpenListenerSettings, actions.onSkipOnboarding)
+
+/** The notification access explanation; [onSkip] null hides the "Continue without" button. */
+@Composable
+internal fun OnboardingContent(onOpenListenerSettings: () -> Unit, onSkip: (() -> Unit)?) {
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("Connect your audiobook player", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 16.dp))
         Text(
@@ -136,8 +141,8 @@ private fun OnboardingContent(actions: SyncActions) {
             style = MaterialTheme.typography.bodyMedium,
         )
         Text("In the next screen, switch on open-page-sync, then come back.", style = MaterialTheme.typography.bodyMedium)
-        Button(onClick = actions.onOpenListenerSettings, modifier = Modifier.fillMaxWidth()) { Text("Open notification access settings") }
-        OutlinedButton(onClick = actions.onSkipOnboarding, modifier = Modifier.fillMaxWidth()) { Text("Continue without") }
+        Button(onClick = onOpenListenerSettings, modifier = Modifier.fillMaxWidth()) { Text("Open notification access settings") }
+        if (onSkip != null) OutlinedButton(onClick = onSkip, modifier = Modifier.fillMaxWidth()) { Text("Continue without") }
     }
 }
 
@@ -293,7 +298,7 @@ private fun PlayerSummary(player: PlayerView, best: Candidate, actions: SyncActi
     }
 }
 
-private fun describePlayer(p: PlayerView.Active): String {
+internal fun describePlayer(p: PlayerView.Active): String {
     val who = p.session.title?.let { "Player: $it" } ?: "Player: ${p.session.packageName}"
     val how = when (p.position.assumption) {
         Assumption.SINGLE_FILE -> "single-file book, position taken as book time"

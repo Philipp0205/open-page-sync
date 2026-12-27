@@ -24,6 +24,7 @@ object LibraryJson {
         "modelPercent" to b.modelPercent,
         "failReason" to b.failReason,
         "sourceUri" to b.sourceUri,
+        "pageCount" to b.pageCount,
     )
 
     private fun fromMap(m: Map<*, *>): Book? {
@@ -44,6 +45,7 @@ object LibraryJson {
             modelPercent = (m["modelPercent"] as? Number)?.toInt() ?: 0,
             failReason = m["failReason"] as? String,
             sourceUri = m["sourceUri"] as? String ?: "",
+            pageCount = (m["pageCount"] as? Number)?.toInt()?.takeIf { it > 0 },
         )
     }
 }

@@ -151,7 +151,7 @@ object Format {
         return String.format(java.util.Locale.ROOT, "%d:%02d:%02d", s / 3600, s % 3600 / 60, s % 60)
     }
 
-    private fun span(ms: Long): String {
+    fun span(ms: Long): String {
         val s = (ms / 1000)
         val m = s / 60
         val h = m / 60
