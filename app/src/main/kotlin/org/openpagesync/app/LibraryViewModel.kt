@@ -80,10 +80,6 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun sync(@Suppress("UNUSED_PARAMETER") id: String) {
-        message.value = "Page sync (camera and OCR) comes in a later version."
-    }
-
     fun messageShown() {
         message.value = null
     }

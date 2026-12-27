@@ -13,8 +13,38 @@ class Matcher(
     private val windowWords: Int = 80,
     private val minSimilarity: Double = 0.7,
     private val minScore: Double = 0.5,
-    private val topN: Int = 5,
+    private val topN: Int = 8,
 ) {
+    companion object {
+        /** the most transcript words one query step may skip in a chain (query words are every 2nd word or so). */
+        const val MAX_STEP = 10
+
+        /**
+         * For every query word the indexes into [words] where it matches: fuzzily (levenshtein similarity), and for
+         * german also across compound splits (see [Text.compoundMatch]) in both directions.
+         */
+        internal fun matchPositions(query: List<String>, words: List<String>, language: String, minSimilarity: Double): List<List<Int>> {
+            val de = Text.isGerman(language)
+            val out = query.map { q ->
+                words.indices.filter { i ->
+                    Text.isSimilar(q, words[i], minSimilarity) ||
+                        (de && Text.compoundMatch(q, words[i])) ||
+                        (de && i + 1 < words.size && q.length >= Text.COMPOUND_MIN_LEN &&
+                            Text.isSimilar(q, words[i] + words[i + 1], minSimilarity))
+                }.toMutableList()
+            }
+            if (de) for (k in 0 until query.size - 1) {
+                val joined = query[k] + query[k + 1]
+                if (joined.length < Text.COMPOUND_MIN_LEN) continue
+                for (i in words.indices) if (Text.isSimilar(joined, words[i], minSimilarity)) {
+                    if (i !in out[k]) out[k].add(i)
+                    if (i !in out[k + 1]) out[k + 1].add(i)
+                }
+            }
+            return out.map { it.sorted() }
+        }
+    }
+
     internal class Candidate(val windowStart: Long, val distinct: Int, val minPos: Int, val maxPos: Int)
 
     fun match(ocrText: String): List<MatchResult> =
@@ -28,7 +58,11 @@ class Matcher(
 
     /** Phase 1: prefix search per query word. Returns hits per query word index: (position, start ms). */
     internal fun searchPrefixes(query: List<String>): List<List<Pair<Int, Long>>> =
-        query.map { index.prefixHits(it) }
+        query.map { q ->
+            val hits = index.prefixHits(q)
+            val stem = Text.compoundStem(q, index.language)
+            if (stem == null) hits else (hits + index.prefixHits(stem)).distinctBy { it.first }
+        }
 
     /**
      * Phase 2: group hits into 30 s windows (a new window every 15 s, so a passage is never split by a
@@ -61,22 +95,47 @@ class Matcher(
         val words = index.range(c.minPos - windowWords, c.maxPos + windowWords)
         if (words.isEmpty()) return null
         // matchPos[q] = indexes (into words) where query word q matches with similarity >= threshold
-        val matchPos = query.map { q ->
-            words.indices.filter { Text.isSimilar(q, words[it].w, minSimilarity) }
-        }
+        val matchPos = matchPositions(query, words.map { it.w }, index.language, minSimilarity)
         var bestScore = 0.0
-        var bestStart = 0
         val last = maxOf(0, words.size - windowWords)
         for (a in 0..last) {
             var n = 0
             for (m in matchPos) if (m.any { it >= a && it < a + windowWords }) n++
             val score = n.toDouble() / query.size
-            if (score > bestScore) { bestScore = score; bestStart = a }
+            if (score > bestScore) bestScore = score
         }
         if (bestScore < minScore) return null
-        val first = matchPos.mapNotNull { m -> m.firstOrNull { it >= bestStart && it < bestStart + windowWords } }.min()
+        // the start is where the chain of matches in page order begins, not the first stray match of any word
+        val first = chainStart(matchPos) ?: return null
         val snippet = words.subList(first, minOf(words.size, first + 30)).joinToString(" ") { it.w }
         return MatchResult(words[first].s, bestScore, snippet)
+    }
+
+    /**
+     * Early-position fix. Query words are in page order, so the true matches form a chain of non-decreasing
+     * transcript positions with small gaps. Stray matches of common or similar words far before the page would
+     * otherwise pull the start earlier (and equal-score windows kept the earliest one). Finds the longest such
+     * chain (ties: the most compact one) and returns the position of its first match.
+     */
+    internal fun chainStart(matchPos: List<List<Int>>): Int? {
+        class Node(val q: Int, val pos: Int) { var len = 1; var first = pos; var best = this }
+        val nodes = ArrayList<Node>()
+        for ((q, ps) in matchPos.withIndex()) for (p in ps) nodes.add(Node(q, p))
+        if (nodes.isEmpty()) return null
+        nodes.sortWith(compareBy<Node> { it.q }.thenBy { it.pos })
+        var top = nodes[0]
+        for ((i, n) in nodes.withIndex()) {
+            for (j in 0 until i) {
+                val p = nodes[j]
+                if (p.q >= n.q) break
+                if (n.pos < p.pos || n.pos - p.pos > MAX_STEP * (n.q - p.q)) continue
+                val len = p.len + 1
+                val better = len > n.len || (len == n.len && n.pos - p.first < n.pos - n.first)
+                if (better) { n.len = len; n.first = p.first }
+            }
+            if (n.len > top.len || (n.len == top.len && n.pos - n.first < top.pos - top.first)) top = n
+        }
+        return top.first
     }
 
     /** Dedupe within 30 s (best score wins), return top N. */

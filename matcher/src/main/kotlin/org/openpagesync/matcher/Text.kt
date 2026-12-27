@@ -112,6 +112,30 @@ object Text {
         return prev[b.length]
     }
 
+    fun isGerman(language: String): Boolean = language.lowercase().take(2) == "de"
+
+    /** words from this length on take part in german compound handling. */
+    const val COMPOUND_MIN_LEN = 8
+
+    /**
+     * german compounds: vosk and the printed text often split or join them differently. A long word (>= 8 chars)
+     * matches a shorter one (>= 4 chars) that is its prefix or suffix, if the shorter one is at least half as long
+     * (the ratio guard keeps "haus" from matching "hausmeisterei").
+     */
+    fun compoundMatch(a: String, b: String): Boolean {
+        val long = if (a.length >= b.length) a else b
+        val short = if (a.length >= b.length) b else a
+        if (long.length < COMPOUND_MIN_LEN || short.length < 4 || short == long) return false
+        if (short.length * 2 < long.length) return false
+        return long.startsWith(short) || long.endsWith(short)
+    }
+
+    /** prefix to search in addition to the whole word for a long german word, so a split compound still gets hits. */
+    fun compoundStem(word: String, language: String): String? {
+        if (!isGerman(language) || word.length < COMPOUND_MIN_LEN || !word.all { it.isLetterOrDigit() }) return null
+        return word.take((word.length + 1) / 2)
+    }
+
     /** 1 - dist / maxLen, in 0..1. */
     fun similarity(a: String, b: String): Double {
         val m = maxOf(a.length, b.length)
