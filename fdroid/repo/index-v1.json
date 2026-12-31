@@ -1,0 +1,267 @@
+{
+  "repo": {
+    "timestamp": 1798704680000,
+    "version": 20002,
+    "name": "open-page-sync",
+    "icon": "icon.png",
+    "address": "https://philipp0205.github.io/open-page-sync/fdroid/repo",
+    "description": "self-hosted repository for open-page-sync, an open-source android app that matches a photo of a book page to a position in your own audiobook, all on the device."
+  },
+  "requests": {
+    "install": [],
+    "uninstall": []
+  },
+  "apps": [
+    {
+      "authorName": "Philipp0205",
+      "categories": [
+        "Multimedia"
+      ],
+      "suggestedVersionCode": "3000001",
+      "description": "photograph a page of a paper book or e-reader, and the app finds that spot\nin your own audiobook file.\n\nthe audiobook is transcribed once on the device, the photo is read with ocr\nand matched against the transcript. everything runs on the device: no\nserver, no account.",
+      "issueTracker": "https://github.com/Philipp0205/open-page-sync/issues",
+      "license": "Apache-2.0",
+      "name": "open-page-sync",
+      "sourceCode": "https://github.com/Philipp0205/open-page-sync",
+      "summary": "jump your audiobook to the page you are reading",
+      "added": 1798704678000,
+      "packageName": "org.openpagesync.app",
+      "lastUpdated": 1798704680000,
+      "localized": {
+        "en-US": {
+          "icon": "icon_am4pHAX51Bi4vGVs0jBrDLR2K7CDmMtKdQ2wl6jmiM8=.png"
+        }
+      }
+    }
+  ],
+  "packages": {
+    "org.openpagesync.app": [
+      {
+        "added": 1798704680000,
+        "apkName": "app-x86_64-release.apk",
+        "hash": "3e3ed60f17e383948c7af749333a262e32c3aec19fa75552ceaab377248fe703",
+        "hashType": "sha256",
+        "minSdkVersion": 26,
+        "nativecode": [
+          "x86_64"
+        ],
+        "packageName": "org.openpagesync.app",
+        "sig": "02eaa4560a70138d65aa1a345b67520e",
+        "signer": "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf",
+        "size": 27001830,
+        "targetSdkVersion": 35,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.CAMERA",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "org.openpagesync.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 3000001,
+        "versionName": "0.1.0"
+      },
+      {
+        "added": 1798704678000,
+        "apkName": "app-arm64-v8a-release.apk",
+        "hash": "7a64a0d593b2a9ebd2cd2db27a198b59436989da8c4a0bdf4f50ef3dc404c6d1",
+        "hashType": "sha256",
+        "minSdkVersion": 26,
+        "nativecode": [
+          "arm64-v8a"
+        ],
+        "packageName": "org.openpagesync.app",
+        "sig": "02eaa4560a70138d65aa1a345b67520e",
+        "signer": "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf",
+        "size": 26299937,
+        "targetSdkVersion": 35,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.CAMERA",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "org.openpagesync.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 2000001,
+        "versionName": "0.1.0"
+      },
+      {
+        "added": 1798704678000,
+        "apkName": "app-armeabi-v7a-release.apk",
+        "hash": "0d83d72d09a96f8ce487eb350d37e853d8e1f380d8c9e58e2772a1b038834c52",
+        "hashType": "sha256",
+        "minSdkVersion": 26,
+        "nativecode": [
+          "armeabi-v7a"
+        ],
+        "packageName": "org.openpagesync.app",
+        "sig": "02eaa4560a70138d65aa1a345b67520e",
+        "signer": "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf",
+        "size": 23178399,
+        "targetSdkVersion": 35,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.CAMERA",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "org.openpagesync.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 1000001,
+        "versionName": "0.1.0"
+      },
+      {
+        "added": 1798704679000,
+        "apkName": "app-universal-release.apk",
+        "hash": "7a44f82577c6cccf339fa4a40f435c0c66947b617f02ed99b49fec0d00f89fd5",
+        "hashType": "sha256",
+        "minSdkVersion": 26,
+        "nativecode": [
+          "arm64-v8a",
+          "armeabi",
+          "armeabi-v7a",
+          "mips",
+          "mips64",
+          "x86",
+          "x86_64"
+        ],
+        "packageName": "org.openpagesync.app",
+        "sig": "02eaa4560a70138d65aa1a345b67520e",
+        "signer": "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf",
+        "size": 78466253,
+        "targetSdkVersion": 35,
+        "uses-permission": [
+          [
+            "android.permission.INTERNET",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE",
+            null
+          ],
+          [
+            "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+            null
+          ],
+          [
+            "android.permission.POST_NOTIFICATIONS",
+            null
+          ],
+          [
+            "android.permission.CAMERA",
+            null
+          ],
+          [
+            "android.permission.WAKE_LOCK",
+            null
+          ],
+          [
+            "android.permission.ACCESS_NETWORK_STATE",
+            null
+          ],
+          [
+            "android.permission.RECEIVE_BOOT_COMPLETED",
+            null
+          ],
+          [
+            "org.openpagesync.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+            null
+          ]
+        ],
+        "versionCode": 1,
+        "versionName": "0.1.0"
+      }
+    ]
+  }
+}

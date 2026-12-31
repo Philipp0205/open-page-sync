@@ -1,0 +1,278 @@
+{
+  "repo": {
+    "name": {
+      "en-US": "open-page-sync"
+    },
+    "description": {
+      "en-US": "self-hosted repository for open-page-sync, an open-source android app that matches a photo of a book page to a position in your own audiobook, all on the device."
+    },
+    "icon": {
+      "en-US": {
+        "name": "/icons/icon.png",
+        "sha256": "6e7a100af41b947f32ef5a5a3ecdcab05d74f998ae0a2ab031b2d8fe5c3e7fee",
+        "size": 3687
+      }
+    },
+    "address": "https://philipp0205.github.io/open-page-sync/fdroid/repo",
+    "timestamp": 1798704680000,
+    "categories": {
+      "Multimedia": {
+        "name": {
+          "en-US": "Multimedia"
+        }
+      }
+    }
+  },
+  "packages": {
+    "org.openpagesync.app": {
+      "metadata": {
+        "added": 1798704678000,
+        "categories": [
+          "Multimedia"
+        ],
+        "issueTracker": "https://github.com/Philipp0205/open-page-sync/issues",
+        "lastUpdated": 1798704680000,
+        "license": "Apache-2.0",
+        "sourceCode": "https://github.com/Philipp0205/open-page-sync",
+        "authorName": "Philipp0205",
+        "name": {
+          "en-US": "open-page-sync"
+        },
+        "summary": {
+          "en-US": "jump your audiobook to the page you are reading"
+        },
+        "description": {
+          "en-US": "photograph a page of a paper book or e-reader, and the app finds that spot\nin your own audiobook file.\n\nthe audiobook is transcribed once on the device, the photo is read with ocr\nand matched against the transcript. everything runs on the device: no\nserver, no account."
+        },
+        "icon": {
+          "en-US": {
+            "name": "/org.openpagesync.app/en-US/icon_am4pHAX51Bi4vGVs0jBrDLR2K7CDmMtKdQ2wl6jmiM8=.png",
+            "sha256": "6a6e291c05f9d418b8bc656cd2306b0cb4762bb08398cb4a750db097a8e688cf",
+            "size": 3182
+          }
+        },
+        "preferredSigner": "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf"
+      },
+      "versions": {
+        "3e3ed60f17e383948c7af749333a262e32c3aec19fa75552ceaab377248fe703": {
+          "added": 1798704680000,
+          "file": {
+            "name": "/app-x86_64-release.apk",
+            "sha256": "3e3ed60f17e383948c7af749333a262e32c3aec19fa75552ceaab377248fe703",
+            "size": 27001830
+          },
+          "manifest": {
+            "nativecode": [
+              "x86_64"
+            ],
+            "versionName": "0.1.0",
+            "versionCode": 3000001,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "org.openpagesync.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        },
+        "7a64a0d593b2a9ebd2cd2db27a198b59436989da8c4a0bdf4f50ef3dc404c6d1": {
+          "added": 1798704678000,
+          "file": {
+            "name": "/app-arm64-v8a-release.apk",
+            "sha256": "7a64a0d593b2a9ebd2cd2db27a198b59436989da8c4a0bdf4f50ef3dc404c6d1",
+            "size": 26299937
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a"
+            ],
+            "versionName": "0.1.0",
+            "versionCode": 2000001,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "org.openpagesync.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        },
+        "0d83d72d09a96f8ce487eb350d37e853d8e1f380d8c9e58e2772a1b038834c52": {
+          "added": 1798704678000,
+          "file": {
+            "name": "/app-armeabi-v7a-release.apk",
+            "sha256": "0d83d72d09a96f8ce487eb350d37e853d8e1f380d8c9e58e2772a1b038834c52",
+            "size": 23178399
+          },
+          "manifest": {
+            "nativecode": [
+              "armeabi-v7a"
+            ],
+            "versionName": "0.1.0",
+            "versionCode": 1000001,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "org.openpagesync.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        },
+        "7a44f82577c6cccf339fa4a40f435c0c66947b617f02ed99b49fec0d00f89fd5": {
+          "added": 1798704679000,
+          "file": {
+            "name": "/app-universal-release.apk",
+            "sha256": "7a44f82577c6cccf339fa4a40f435c0c66947b617f02ed99b49fec0d00f89fd5",
+            "size": 78466253
+          },
+          "manifest": {
+            "nativecode": [
+              "arm64-v8a",
+              "armeabi",
+              "armeabi-v7a",
+              "mips",
+              "mips64",
+              "x86",
+              "x86_64"
+            ],
+            "versionName": "0.1.0",
+            "versionCode": 1,
+            "usesSdk": {
+              "minSdkVersion": 26,
+              "targetSdkVersion": 35
+            },
+            "signer": {
+              "sha256": [
+                "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf"
+              ]
+            },
+            "usesPermission": [
+              {
+                "name": "android.permission.INTERNET"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.POST_NOTIFICATIONS"
+              },
+              {
+                "name": "android.permission.CAMERA"
+              },
+              {
+                "name": "android.permission.WAKE_LOCK"
+              },
+              {
+                "name": "android.permission.ACCESS_NETWORK_STATE"
+              },
+              {
+                "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+              },
+              {
+                "name": "org.openpagesync.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
