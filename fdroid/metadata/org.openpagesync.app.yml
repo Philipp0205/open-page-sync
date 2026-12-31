@@ -1,0 +1,16 @@
+Categories:
+  - Multimedia
+License: Apache-2.0
+AuthorName: Philipp0205
+SourceCode: https://github.com/Philipp0205/open-page-sync
+IssueTracker: https://github.com/Philipp0205/open-page-sync/issues
+
+Name: open-page-sync
+Summary: jump your audiobook to the page you are reading
+Description: |-
+  photograph a page of a paper book or e-reader, and the app finds that spot
+  in your own audiobook file.
+
+  the audiobook is transcribed once on the device, the photo is read with ocr
+  and matched against the transcript. everything runs on the device: no
+  server, no account.

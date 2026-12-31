@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     kotlin("android")
@@ -15,6 +17,35 @@ android {
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
+    }
+
+    // release signing: only when the properties file exists, otherwise release stays unsigned.
+    val signingPropsFile = file(
+        System.getenv("OPS_KEYSTORE_PROPERTIES") ?: "/home/box/secrets/open-page-sync/keystore.properties"
+    )
+    val hasReleaseSigning = signingPropsFile.isFile
+    if (hasReleaseSigning) {
+        val props = Properties().apply { signingPropsFile.inputStream().use { load(it) } }
+        signingConfigs {
+            create("release") {
+                storeFile = file(props.getProperty("storeFile"))
+                storePassword = props.getProperty("storePassword")
+                keyAlias = props.getProperty("keyAlias")
+                keyPassword = props.getProperty("keyPassword")
+            }
+        }
+        buildTypes {
+            getByName("release") { signingConfig = signingConfigs.getByName("release") }
+        }
+    }
+
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("armeabi-v7a", "arm64-v8a", "x86_64")
+            isUniversalApk = true
+        }
     }
 
     buildFeatures {
@@ -40,6 +71,23 @@ android {
     lint {
         abortOnError = true
         warningsAsErrors = false
+    }
+}
+
+// per-abi version codes: abiCode * 1000000 + base. the universal apk keeps the base code.
+androidComponents {
+    onVariants { variant ->
+        val abiCodes = mapOf("armeabi-v7a" to 1, "arm64-v8a" to 2, "x86_64" to 3)
+        variant.outputs.forEach { output ->
+            val abi = output.filters
+                .firstOrNull { it.filterType == com.android.build.api.variant.FilterConfiguration.FilterType.ABI }
+                ?.identifier
+            val code = abiCodes[abi]
+            val base = output.versionCode.orNull
+            if (code != null && base != null) {
+                output.versionCode.set(code * 1000000 + base)
+            }
+        }
     }
 }
 
