@@ -10,3 +10,13 @@ local.properties
 .venv/
 __pycache__/
 spike/work/
+fdroid/repo/
+fdroid/archive/
+fdroid/tmp/
+fdroid/.fdroid.*
+fdroid/stats/
+fdroid/unsigned/
+*.jks
+*.p12
+*.keystore
+keystore.properties

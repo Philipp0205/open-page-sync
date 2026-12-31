@@ -1,0 +1,13 @@
+repo_url: https://philipp0205.github.io/open-page-sync/fdroid/repo
+repo_name: open-page-sync
+repo_description: >-
+  self-hosted repository for open-page-sync, an open-source android app that
+  matches a photo of a book page to a position in your own audiobook, all on
+  the device.
+repo_icon: icon.png
+
+keystore: {env: OPS_FDROID_KEYSTORE}
+keystorepass: {env: OPS_FDROID_KEYSTOREPASS}
+keypass: {env: OPS_FDROID_KEYPASS}
+repo_keyalias: open-page-sync-repo
+keydname: CN=open-page-sync, OU=F-Droid

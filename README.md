@@ -36,6 +36,20 @@ scripts/check.sh                  # matcher tests, app unit tests, lint, debug b
 
 the screenshot tests (roborazzi, on the jvm) write the library and sync screens in their states to `app/screenshots/`.
 
+## install via f-droid
+
+repo url: https://philipp0205.github.io/open-page-sync/fdroid/repo
+
+fingerprint: `AEF8DC7069710041F8EDC93BCE932D1C361260CE68B8F3D5CF4F5951A352FEDF`
+
+in the f-droid app: settings > repositories > + > enter the url (or scan the qr code). or open the add-repo link, which carries the fingerprint:
+
+```
+https://fdroid.link/#https://philipp0205.github.io/open-page-sync/fdroid/repo?fingerprint=AEF8DC7069710041F8EDC93BCE932D1C361260CE68B8F3D5CF4F5951A352FEDF
+```
+
+release apks are split per abi (arm64-v8a for most phones; armeabi-v7a and x86_64 as well, plus a universal apk) and signed with the release key. `scripts/publish-fdroid.sh` builds and signs them, generates the repo with fdroidserver and pushes it to the gh-pages branch (`--no-push` for a dry run). the signing keys live outside the repo.
+
 ## credit
 
 the method comes from andreas' blog post [a deep dive into page sync](https://dev.to/arcadianalpaca/a-deep-dive-into-page-sync-d5a), which describes how the page sync feature in the earleaf app works. this project reimplements that method from the post's description. it is not affiliated with earleaf, and it contains none of earleaf's code, name or branding.
