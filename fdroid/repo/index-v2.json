@@ -14,7 +14,7 @@
       }
     },
     "address": "https://philipp0205.github.io/open-page-sync/fdroid/repo",
-    "timestamp": 1798816457000,
+    "timestamp": 1798833560000,
     "categories": {
       "Multimedia": {
         "name": {
@@ -26,12 +26,12 @@
   "packages": {
     "org.openpagesync.app": {
       "metadata": {
-        "added": 1798816455000,
+        "added": 1798833558000,
         "categories": [
           "Multimedia"
         ],
         "issueTracker": "https://github.com/Philipp0205/open-page-sync/issues",
-        "lastUpdated": 1798816457000,
+        "lastUpdated": 1798833560000,
         "license": "Apache-2.0",
         "sourceCode": "https://github.com/Philipp0205/open-page-sync",
         "authorName": "Philipp0205",
@@ -54,19 +54,19 @@
         "preferredSigner": "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf"
       },
       "versions": {
-        "19d7f4548e2fbc823f0b9f58c9aaa7ac0c4985cf30fd51c709e206aca1bbfeba": {
-          "added": 1798816457000,
+        "8490ab40aba38b3a12951549e3e19a4d774e37590e25ea8273558b6f2662771c": {
+          "added": 1798833560000,
           "file": {
             "name": "/app-x86_64-release.apk",
-            "sha256": "19d7f4548e2fbc823f0b9f58c9aaa7ac0c4985cf30fd51c709e206aca1bbfeba",
-            "size": 27034602
+            "sha256": "8490ab40aba38b3a12951549e3e19a4d774e37590e25ea8273558b6f2662771c",
+            "size": 29589078
           },
           "manifest": {
             "nativecode": [
               "x86_64"
             ],
-            "versionName": "0.2.0",
-            "versionCode": 3000002,
+            "versionName": "0.3.0",
+            "versionCode": 3000003,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -85,6 +85,9 @@
               },
               {
                 "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
               },
               {
                 "name": "android.permission.POST_NOTIFICATIONS"
@@ -107,19 +110,19 @@
             ]
           }
         },
-        "471a22534d6b0c7f708c858cc92e3454aff85e18e83e12ea9a2bd05f083d0e70": {
-          "added": 1798816455000,
+        "d5d001b6f6513a6c53a9f8ed78936a087f958b6f6b1fb45819267c0c240f9120": {
+          "added": 1798833558000,
           "file": {
             "name": "/app-arm64-v8a-release.apk",
-            "sha256": "471a22534d6b0c7f708c858cc92e3454aff85e18e83e12ea9a2bd05f083d0e70",
-            "size": 26332709
+            "sha256": "d5d001b6f6513a6c53a9f8ed78936a087f958b6f6b1fb45819267c0c240f9120",
+            "size": 28887185
           },
           "manifest": {
             "nativecode": [
               "arm64-v8a"
             ],
-            "versionName": "0.2.0",
-            "versionCode": 2000002,
+            "versionName": "0.3.0",
+            "versionCode": 2000003,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -138,6 +141,9 @@
               },
               {
                 "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
               },
               {
                 "name": "android.permission.POST_NOTIFICATIONS"
@@ -160,19 +166,19 @@
             ]
           }
         },
-        "edad4a96afb372156f1506ce6f06dfbe143c5b13e7df94e06b2c18eb6dd4e954": {
-          "added": 1798816456000,
+        "375a423f854408a38763e757d12448b6e40ff303fac51f1291cfc465b88df368": {
+          "added": 1798833558000,
           "file": {
             "name": "/app-armeabi-v7a-release.apk",
-            "sha256": "edad4a96afb372156f1506ce6f06dfbe143c5b13e7df94e06b2c18eb6dd4e954",
-            "size": 23211171
+            "sha256": "375a423f854408a38763e757d12448b6e40ff303fac51f1291cfc465b88df368",
+            "size": 25765647
           },
           "manifest": {
             "nativecode": [
               "armeabi-v7a"
             ],
-            "versionName": "0.2.0",
-            "versionCode": 1000002,
+            "versionName": "0.3.0",
+            "versionCode": 1000003,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -191,6 +197,9 @@
               },
               {
                 "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
               },
               {
                 "name": "android.permission.POST_NOTIFICATIONS"
@@ -213,12 +222,12 @@
             ]
           }
         },
-        "84388767e5213dd10558f5bc5f37e88b6262541c1fcda229eb7ee404767f91b5": {
-          "added": 1798816457000,
+        "66e3d96b4632530610de38b8bc95687465d8a11ca44c1fbc9a22d50065c8cfce": {
+          "added": 1798833560000,
           "file": {
             "name": "/app-universal-release.apk",
-            "sha256": "84388767e5213dd10558f5bc5f37e88b6262541c1fcda229eb7ee404767f91b5",
-            "size": 78499021
+            "sha256": "66e3d96b4632530610de38b8bc95687465d8a11ca44c1fbc9a22d50065c8cfce",
+            "size": 81053497
           },
           "manifest": {
             "nativecode": [
@@ -230,8 +239,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "0.2.0",
-            "versionCode": 2,
+            "versionName": "0.3.0",
+            "versionCode": 3,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -250,6 +259,9 @@
               },
               {
                 "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+              },
+              {
+                "name": "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
               },
               {
                 "name": "android.permission.POST_NOTIFICATIONS"

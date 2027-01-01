@@ -9,7 +9,7 @@
     "--pretty"
   ],
   "disabled": [],
-  "endTimestamp": 1798816460527,
+  "endTimestamp": 1798833563621,
   "failedBuilds": {},
   "jarsigner": "/usr/lib/jvm/default-java/bin/jarsigner",
   "keytool": "/usr/lib/jvm/default-java/bin/keytool",
@@ -23,14 +23,14 @@
     "org.openpagesync.app"
   ],
   "stages": {
-    "delete_disabled_builds": 1798816455071,
-    "index.make repo": 1798816457673,
-    "prepare_apps repo": 1798816457657,
-    "process_apks": 1798816455072,
-    "read_added_date_from_all_apks": 1798816457656,
-    "remove_apks": 1798816457656,
-    "scan_repo_files": 1798816457655
+    "delete_disabled_builds": 1798833557667,
+    "index.make repo": 1798833560762,
+    "prepare_apps repo": 1798833560740,
+    "process_apks": 1798833557667,
+    "read_added_date_from_all_apks": 1798833560740,
+    "remove_apks": 1798833560739,
+    "scan_repo_files": 1798833560738
   },
-  "startTimestamp": 1798812854000,
+  "startTimestamp": 1798829957000,
   "subcommand": "update"
 }
