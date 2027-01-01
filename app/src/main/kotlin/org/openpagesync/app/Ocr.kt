@@ -9,6 +9,7 @@ import androidx.exifinterface.media.ExifInterface
 import com.googlecode.tesseract.android.TessBaseAPI
 import org.openpagesync.matcher.OcrLine
 import org.openpagesync.matcher.OcrPage
+import org.openpagesync.matcher.OcrWord
 
 /** Turns a page image into text lines with boxes. Kept small so the engine can be swapped later. */
 interface OcrEngine {
@@ -39,7 +40,18 @@ class TesseractOcr(private val data: TessDataManager) : OcrEngine {
                 } while (it.next(TessBaseAPI.PageIteratorLevel.RIL_TEXTLINE))
                 it.delete()
             }
-            return OcrPage(image.width, image.height, lines)
+            val words = ArrayList<OcrWord>()
+            val wordIt = api.resultIterator
+            if (wordIt != null) {
+                wordIt.begin()
+                do {
+                    val text = wordIt.getUTF8Text(TessBaseAPI.PageIteratorLevel.RIL_WORD)?.trim().orEmpty()
+                    val box = wordIt.getBoundingRect(TessBaseAPI.PageIteratorLevel.RIL_WORD)
+                    if (text.isNotEmpty()) words.add(OcrWord(box.left, box.top, box.width(), box.height(), text))
+                } while (wordIt.next(TessBaseAPI.PageIteratorLevel.RIL_WORD))
+                wordIt.delete()
+            }
+            return OcrPage(image.width, image.height, lines, words)
         } finally {
             api.recycle()
         }
