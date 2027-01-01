@@ -38,6 +38,10 @@ data class Book(
     val sourceUri: String = "",
     /** Optional number of pages of the paper book, for the "about page N of M" estimate. */
     val pageCount: Int? = null,
+    /** Built-in player: where listening stopped, as absolute book time. */
+    val resumePositionMs: Long = 0L,
+    /** Built-in player: playback speed for this book. */
+    val playbackSpeed: Float = 1f,
 ) {
     val totalMs: Long get() = files.sumOf { it.durationMs }
 

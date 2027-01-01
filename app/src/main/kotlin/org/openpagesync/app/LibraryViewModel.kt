@@ -20,11 +20,16 @@ class LibraryViewModel(app: Application) : AndroidViewModel(app) {
     private val pending = MutableStateFlow<PendingImport?>(null)
     private val message = MutableStateFlow<String?>(null)
 
+    private val playback = PlaybackController.get(app)
+
     val state: StateFlow<LibraryUiState> =
-        combine(repo.books, importing, pending, message) { books, imp, p, msg -> LibraryUiState(books, imp, p, msg) }
+        combine(repo.books, importing, pending, message, playback.state) { books, imp, p, msg, pl ->
+            LibraryUiState(books, imp, p, msg, pl)
+        }
             .stateIn(viewModelScope, SharingStarted.Eagerly, LibraryUiState(repo.books.value))
 
     init {
+        playback.connect()
         // after a process kill the library may still say "transcribing"; make sure the work really runs again.
         repo.books.value
             .filter { it.status == TranscriptionStatus.TRANSCRIBING || it.status == TranscriptionStatus.WAITING_FOR_MODEL }

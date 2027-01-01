@@ -33,6 +33,10 @@ sealed interface PlayerView {
     data object NoSession : PlayerView
     data class Pick(val sessions: List<PlayerSession>) : PlayerView
     data class Active(val session: PlayerSession, val position: BookPosition, val matchedBook: Boolean) : PlayerView
+    /** The built-in player has this book loaded (playing or paused). */
+    data class BuiltIn(val bookMs: Long, val playing: Boolean, val fileName: String) : PlayerView
+    /** The built-in player is selected but has another book, or none, loaded. */
+    data object BuiltInIdle : PlayerView
 }
 
 object PlayerViews {

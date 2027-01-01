@@ -15,7 +15,12 @@ import org.openpagesync.matcher.WordIndex
 /** Audio to page. Only ever reads the player; it never seeks. */
 class WhereToReadViewModel(app: Application) : AndroidViewModel(app) {
     private val repo = LibraryRepository.get(app)
-    private val player: PlayerAccess = MediaSessionPlayerAccess(app)
+    private val external: PlayerAccess = MediaSessionPlayerAccess(app)
+    private val playback = PlaybackController.get(app)
+    private var useExternal = false
+    private val builtIn = PlayerSource.BuiltIn({ playback.state.value.snapshot }, { _, _ -> /* never seeks */ })
+    private fun source(): PlayerSource =
+        PlayerSource.select(useExternal, builtIn) { PlayerSource.External(external) { pickedKey } }
 
     private val _state = MutableStateFlow(WhereToReadUiState())
     val state: StateFlow<WhereToReadUiState> = _state.asStateFlow()
@@ -31,7 +36,9 @@ class WhereToReadViewModel(app: Application) : AndroidViewModel(app) {
         bookId = id
         pickedKey = null
         _isOpen.value = true
-        _state.value = WhereToReadUiState(b.title, b.status == TranscriptionStatus.DONE, b.pageCount)
+        useExternal = false
+        playback.connect()
+        _state.value = WhereToReadUiState(b.title, b.status == TranscriptionStatus.DONE, b.pageCount, PlayerView.BuiltInIdle)
         refresh()
     }
 
@@ -59,13 +66,11 @@ class WhereToReadViewModel(app: Application) : AndroidViewModel(app) {
                 _state.update { it.copy(transcribed = false, pageCount = b.pageCount, result = null) }
                 return@launch
             }
-            val access = player.hasAccess()
-            val sessions = if (access) player.activeSessions() else emptyList()
-            val view = PlayerViews.resolve(b, access, sessions, pickedKey)
-            val result = (view as? PlayerView.Active)?.let { a ->
+            val view = source().view(b)
+            val result = view.bookMs?.let { ms ->
                 try {
                     WordIndex(AndroidSqlDb(repo.indexFile(b.id))).use { idx ->
-                        WhereToRead.result(b, a.position.bookMs, idx.audioSeconds, Matcher(idx).passageEndingAt(a.position.bookMs))
+                        WhereToRead.result(b, ms, idx.audioSeconds, Matcher(idx).passageEndingAt(ms))
                     }
                 } catch (e: Exception) {
                     null
@@ -73,6 +78,18 @@ class WhereToReadViewModel(app: Application) : AndroidViewModel(app) {
             }
             _state.update { it.copy(transcribed = true, pageCount = b.pageCount, player = view, result = result) }
         }
+    }
+
+    /** The explicit "Use another player" choice: the only place notification access gets asked for. */
+    fun useAnotherPlayer() {
+        useExternal = true
+        pickedKey = null
+        refresh()
+    }
+
+    fun useBuiltIn() {
+        useExternal = false
+        refresh()
     }
 
     fun editPageCount() = _state.update { it.copy(showPageDialog = true) }

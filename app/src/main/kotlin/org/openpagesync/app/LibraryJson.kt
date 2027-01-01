@@ -25,6 +25,8 @@ object LibraryJson {
         "failReason" to b.failReason,
         "sourceUri" to b.sourceUri,
         "pageCount" to b.pageCount,
+        "resumePositionMs" to b.resumePositionMs,
+        "playbackSpeed" to b.playbackSpeed.toDouble(),
     )
 
     private fun fromMap(m: Map<*, *>): Book? {
@@ -46,6 +48,8 @@ object LibraryJson {
             failReason = m["failReason"] as? String,
             sourceUri = m["sourceUri"] as? String ?: "",
             pageCount = (m["pageCount"] as? Number)?.toInt()?.takeIf { it > 0 },
+            resumePositionMs = ((m["resumePositionMs"] as? Number)?.toLong() ?: 0L).coerceAtLeast(0L),
+            playbackSpeed = (m["playbackSpeed"] as? Number)?.toFloat()?.takeIf { it in 0.25f..4f } ?: 1f,
         )
     }
 }

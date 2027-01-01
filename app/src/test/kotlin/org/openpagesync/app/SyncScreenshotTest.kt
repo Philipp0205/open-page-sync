@@ -85,4 +85,8 @@ class SyncScreenshotTest {
         state(SyncStep.DownloadFailed("Could not download the OCR data: network error")))
 
     @Test fun readingPage() = shot("sync_reading", state(SyncStep.Working(WorkStage.READING_PAGE)))
+
+    /** built-in player: no notification access needed, tap-to-jump */
+    @Test fun resultBuiltIn() = shot("sync_result_builtin",
+        state(SyncStep.Result(candidates), PlayerView.BuiltIn(24 * min, false, "kapitel 01.mp3")))
 }
