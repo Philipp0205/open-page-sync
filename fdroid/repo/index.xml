@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <fdroid>
-	<repo icon="icon.png" name="open-page-sync" pubkey="3082051d30820305a00302010202084bde015d6daa3382300d06092a864886f70d01010b0500303c31143012060355040a130b5068696c69707030323035312430220603550403131b6f70656e2d706167652d73796e6320462d44726f6964207265706f3020170d3236313233313038303232365a180f32303536313232333038303232365a303c31143012060355040a130b5068696c69707030323035312430220603550403131b6f70656e2d706167652d73796e6320462d44726f6964207265706f30820222300d06092a864886f70d01010105000382020f003082020a0282020100d94cf648e11f27a343e8971373db2437e59cce288f2ff299c896c7f1ec761fafe04e8dda4e46d60b0ac63b3cb2906e89eb51a9c1ea101db4c4e458fdb5a231b3666ef712d58e431852eb41596f680172642ce317c56e068dc63881727a33b3aa7c107195a019a151367794916ba5d41d5c99bbbca803f6e047d249d99d5c428e35425c259634a78724a716982bbd583d5ec2661643ca23c5468ff17dea2d4ed1893cdf6e2e12e27d4860af6a7bf6af1b80919258206982baea007983c01a19ed5b123584512a51124eae25cf6d66b967c6b0fc49c1a19c4d71ddd0f1537145393f9de4d76216ddb417b514f524da80dd8b4a722f59314466875b604ef0b83bd8f9f6a09e26739f2f57d66fb2e4316a4d94694c94f79c85b03e6bd370e12d1a6707cb2143f6b76a1f78c3562ad77a60746989d3ee6a9f8481b6b1128535e4d0fdd72a52fba3c779149204a69a8090682a867782cba128621c8d331b95cb937fe1d4d36c5f2c6678741138756db7c35e64a6e35a1a4996b7c850a2d640d3ab3872eb9930b07f04c131f095c4b6443283dc32e597790adf1987ffb35795c0d4d397a36ba144f26f6be83509334c07fd8845c634b18ff6c178ec0da6662d8d0eac27ed1af3e635d9631605d3741040ac93266edb82544c76452c65a21b1bd4bbf9c8c3d5f6b96dda0031bc49e97ef38d75eee869233ec7c3a75405759d22b771d0ad0203010001a321301f301d0603551d0e041604141f62a98e64ba7e583b3e8c80d74f6a458016bc42300d06092a864886f70d01010b05000382020100c0b94d0425e88123dfdbe7533ee5225d8a65b7a2499e4967cd64bd1e12aae5e6532a58d201487e5e082fccbfa9d0352eefd4b36dda1bd80635e61df672c188d8449eb875e8572c4e5aeaf9bd54dc1bd7e12c00a21d746df577dfae6ebb0f286ed40e6f38f6e6e105cdda69eeaa252cb29e9841fac4ed729fa8836694cb5694e0ca55aacb0f0df169322180921bd598079dae9974882706373c6d69dbef5fea85fc405a9d3ef8e83e20cbdd624faf9e4dd4929639f29e510b71789e797b7e3950a1476b94f2fae419aae8ae63f9577eacfd9aca578b6ce7b46c2b815544cb7fa8bd63a211fa605a3f2cfd4bc553f0be80cd6e3afc4d5e96a3c1ed6eb5849bb549c6e389503bd0065d63a3d08df7d72eb0eb787afde59a5298497e1fc98808d35eb8cdcd7581afbfaefc8873be0a62811718413d6ee5bf8483c29fdef61656841675218da9deee4d7a01c843cb2b3686338c89b09b793ff07c8bd6489ad7d820048e90728441d0617dfa8a38c1d4c5f23c5cb46886b6a8bcdff8fd24e78e9ada2043a8da16ca0eb43047d79dc51ab297b9a5743323196ff649dd5c28b11165a8a3a9c556464164310ddd642f0ab3994d21d1ca1b18e2c233318fdfb2c07a0ceca3897e5044f7a866b4d7e910e10de20895ed68b3bd08e405274adf31cc953ea0492b4ca3d29b2bca990fc6ad5802f3ed99b52ad35b43c92abc47be481a956411cf" timestamp="1798704680" url="https://philipp0205.github.io/open-page-sync/fdroid/repo" version="20002">
+	<repo icon="icon.png" name="open-page-sync" pubkey="3082051d30820305a00302010202084bde015d6daa3382300d06092a864886f70d01010b0500303c31143012060355040a130b5068696c69707030323035312430220603550403131b6f70656e2d706167652d73796e6320462d44726f6964207265706f3020170d3236313233313038303232365a180f32303536313232333038303232365a303c31143012060355040a130b5068696c69707030323035312430220603550403131b6f70656e2d706167652d73796e6320462d44726f6964207265706f30820222300d06092a864886f70d01010105000382020f003082020a0282020100d94cf648e11f27a343e8971373db2437e59cce288f2ff299c896c7f1ec761fafe04e8dda4e46d60b0ac63b3cb2906e89eb51a9c1ea101db4c4e458fdb5a231b3666ef712d58e431852eb41596f680172642ce317c56e068dc63881727a33b3aa7c107195a019a151367794916ba5d41d5c99bbbca803f6e047d249d99d5c428e35425c259634a78724a716982bbd583d5ec2661643ca23c5468ff17dea2d4ed1893cdf6e2e12e27d4860af6a7bf6af1b80919258206982baea007983c01a19ed5b123584512a51124eae25cf6d66b967c6b0fc49c1a19c4d71ddd0f1537145393f9de4d76216ddb417b514f524da80dd8b4a722f59314466875b604ef0b83bd8f9f6a09e26739f2f57d66fb2e4316a4d94694c94f79c85b03e6bd370e12d1a6707cb2143f6b76a1f78c3562ad77a60746989d3ee6a9f8481b6b1128535e4d0fdd72a52fba3c779149204a69a8090682a867782cba128621c8d331b95cb937fe1d4d36c5f2c6678741138756db7c35e64a6e35a1a4996b7c850a2d640d3ab3872eb9930b07f04c131f095c4b6443283dc32e597790adf1987ffb35795c0d4d397a36ba144f26f6be83509334c07fd8845c634b18ff6c178ec0da6662d8d0eac27ed1af3e635d9631605d3741040ac93266edb82544c76452c65a21b1bd4bbf9c8c3d5f6b96dda0031bc49e97ef38d75eee869233ec7c3a75405759d22b771d0ad0203010001a321301f301d0603551d0e041604141f62a98e64ba7e583b3e8c80d74f6a458016bc42300d06092a864886f70d01010b05000382020100c0b94d0425e88123dfdbe7533ee5225d8a65b7a2499e4967cd64bd1e12aae5e6532a58d201487e5e082fccbfa9d0352eefd4b36dda1bd80635e61df672c188d8449eb875e8572c4e5aeaf9bd54dc1bd7e12c00a21d746df577dfae6ebb0f286ed40e6f38f6e6e105cdda69eeaa252cb29e9841fac4ed729fa8836694cb5694e0ca55aacb0f0df169322180921bd598079dae9974882706373c6d69dbef5fea85fc405a9d3ef8e83e20cbdd624faf9e4dd4929639f29e510b71789e797b7e3950a1476b94f2fae419aae8ae63f9577eacfd9aca578b6ce7b46c2b815544cb7fa8bd63a211fa605a3f2cfd4bc553f0be80cd6e3afc4d5e96a3c1ed6eb5849bb549c6e389503bd0065d63a3d08df7d72eb0eb787afde59a5298497e1fc98808d35eb8cdcd7581afbfaefc8873be0a62811718413d6ee5bf8483c29fdef61656841675218da9deee4d7a01c843cb2b3686338c89b09b793ff07c8bd6489ad7d820048e90728441d0617dfa8a38c1d4c5f23c5cb46886b6a8bcdff8fd24e78e9ada2043a8da16ca0eb43047d79dc51ab297b9a5743323196ff649dd5c28b11165a8a3a9c556464164310ddd642f0ab3994d21d1ca1b18e2c233318fdfb2c07a0ceca3897e5044f7a866b4d7e910e10de20895ed68b3bd08e405274adf31cc953ea0492b4ca3d29b2bca990fc6ad5802f3ed99b52ad35b43c92abc47be481a956411cf" timestamp="1798816457" url="https://philipp0205.github.io/open-page-sync/fdroid/repo" version="20002">
 		<description>self-hosted repository for open-page-sync, an open-source android app that matches a photo of a book page to a position in your own audiobook, all on the device.</description>
 	</repo>
 	<application id="org.openpagesync.app">
 		<id>org.openpagesync.app</id>
-		<added>2026-12-31</added>
-		<lastupdated>2026-12-31</lastupdated>
+		<added>2027-01-01</added>
+		<lastupdated>2027-01-01</lastupdated>
 		<name>open-page-sync</name>
 		<summary>jump your audiobook to the page you are reading</summary>
 		<desc>photograph a page of a paper book or e-reader, and the app finds that spot
@@ -23,55 +23,55 @@ server, no account.</desc>
 		<tracker>https://github.com/Philipp0205/open-page-sync/issues</tracker>
 		<author>Philipp0205</author>
 		<marketversion></marketversion>
-		<marketvercode>3000001</marketvercode>
+		<marketvercode>3000002</marketvercode>
 		<package>
-			<version>0.1.0</version>
-			<versioncode>3000001</versioncode>
+			<version>0.2.0</version>
+			<versioncode>3000002</versioncode>
 			<apkname>app-x86_64-release.apk</apkname>
-			<hash type="sha256">3e3ed60f17e383948c7af749333a262e32c3aec19fa75552ceaab377248fe703</hash>
-			<size>27001830</size>
+			<hash type="sha256">19d7f4548e2fbc823f0b9f58c9aaa7ac0c4985cf30fd51c709e206aca1bbfeba</hash>
+			<size>27034602</size>
 			<sdkver>26</sdkver>
 			<targetSdkVersion>35</targetSdkVersion>
-			<added>2026-12-31</added>
+			<added>2027-01-01</added>
 			<sig>02eaa4560a70138d65aa1a345b67520e</sig>
 			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_DATA_SYNC,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.openpagesync.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
 			<nativecode>x86_64</nativecode>
 		</package>
 		<package>
-			<version>0.1.0</version>
-			<versioncode>2000001</versioncode>
+			<version>0.2.0</version>
+			<versioncode>2000002</versioncode>
 			<apkname>app-arm64-v8a-release.apk</apkname>
-			<hash type="sha256">7a64a0d593b2a9ebd2cd2db27a198b59436989da8c4a0bdf4f50ef3dc404c6d1</hash>
-			<size>26299937</size>
+			<hash type="sha256">471a22534d6b0c7f708c858cc92e3454aff85e18e83e12ea9a2bd05f083d0e70</hash>
+			<size>26332709</size>
 			<sdkver>26</sdkver>
 			<targetSdkVersion>35</targetSdkVersion>
-			<added>2026-12-31</added>
+			<added>2027-01-01</added>
 			<sig>02eaa4560a70138d65aa1a345b67520e</sig>
 			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_DATA_SYNC,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.openpagesync.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
 			<nativecode>arm64-v8a</nativecode>
 		</package>
 		<package>
-			<version>0.1.0</version>
-			<versioncode>1000001</versioncode>
+			<version>0.2.0</version>
+			<versioncode>1000002</versioncode>
 			<apkname>app-armeabi-v7a-release.apk</apkname>
-			<hash type="sha256">0d83d72d09a96f8ce487eb350d37e853d8e1f380d8c9e58e2772a1b038834c52</hash>
-			<size>23178399</size>
+			<hash type="sha256">edad4a96afb372156f1506ce6f06dfbe143c5b13e7df94e06b2c18eb6dd4e954</hash>
+			<size>23211171</size>
 			<sdkver>26</sdkver>
 			<targetSdkVersion>35</targetSdkVersion>
-			<added>2026-12-31</added>
+			<added>2027-01-01</added>
 			<sig>02eaa4560a70138d65aa1a345b67520e</sig>
 			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_DATA_SYNC,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.openpagesync.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
 			<nativecode>armeabi-v7a</nativecode>
 		</package>
 		<package>
-			<version>0.1.0</version>
-			<versioncode>1</versioncode>
+			<version>0.2.0</version>
+			<versioncode>2</versioncode>
 			<apkname>app-universal-release.apk</apkname>
-			<hash type="sha256">7a44f82577c6cccf339fa4a40f435c0c66947b617f02ed99b49fec0d00f89fd5</hash>
-			<size>78466253</size>
+			<hash type="sha256">84388767e5213dd10558f5bc5f37e88b6262541c1fcda229eb7ee404767f91b5</hash>
+			<size>78499021</size>
 			<sdkver>26</sdkver>
 			<targetSdkVersion>35</targetSdkVersion>
-			<added>2026-12-31</added>
+			<added>2027-01-01</added>
 			<sig>02eaa4560a70138d65aa1a345b67520e</sig>
 			<permissions>ACCESS_NETWORK_STATE,CAMERA,FOREGROUND_SERVICE,FOREGROUND_SERVICE_DATA_SYNC,INTERNET,POST_NOTIFICATIONS,RECEIVE_BOOT_COMPLETED,WAKE_LOCK,org.openpagesync.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</permissions>
 			<nativecode>arm64-v8a,armeabi,armeabi-v7a,mips,mips64,x86,x86_64</nativecode>

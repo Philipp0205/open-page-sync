@@ -14,7 +14,7 @@
       }
     },
     "address": "https://philipp0205.github.io/open-page-sync/fdroid/repo",
-    "timestamp": 1798704680000,
+    "timestamp": 1798816457000,
     "categories": {
       "Multimedia": {
         "name": {
@@ -26,12 +26,12 @@
   "packages": {
     "org.openpagesync.app": {
       "metadata": {
-        "added": 1798704678000,
+        "added": 1798816455000,
         "categories": [
           "Multimedia"
         ],
         "issueTracker": "https://github.com/Philipp0205/open-page-sync/issues",
-        "lastUpdated": 1798704680000,
+        "lastUpdated": 1798816457000,
         "license": "Apache-2.0",
         "sourceCode": "https://github.com/Philipp0205/open-page-sync",
         "authorName": "Philipp0205",
@@ -54,19 +54,19 @@
         "preferredSigner": "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf"
       },
       "versions": {
-        "3e3ed60f17e383948c7af749333a262e32c3aec19fa75552ceaab377248fe703": {
-          "added": 1798704680000,
+        "19d7f4548e2fbc823f0b9f58c9aaa7ac0c4985cf30fd51c709e206aca1bbfeba": {
+          "added": 1798816457000,
           "file": {
             "name": "/app-x86_64-release.apk",
-            "sha256": "3e3ed60f17e383948c7af749333a262e32c3aec19fa75552ceaab377248fe703",
-            "size": 27001830
+            "sha256": "19d7f4548e2fbc823f0b9f58c9aaa7ac0c4985cf30fd51c709e206aca1bbfeba",
+            "size": 27034602
           },
           "manifest": {
             "nativecode": [
               "x86_64"
             ],
-            "versionName": "0.1.0",
-            "versionCode": 3000001,
+            "versionName": "0.2.0",
+            "versionCode": 3000002,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -107,19 +107,19 @@
             ]
           }
         },
-        "7a64a0d593b2a9ebd2cd2db27a198b59436989da8c4a0bdf4f50ef3dc404c6d1": {
-          "added": 1798704678000,
+        "471a22534d6b0c7f708c858cc92e3454aff85e18e83e12ea9a2bd05f083d0e70": {
+          "added": 1798816455000,
           "file": {
             "name": "/app-arm64-v8a-release.apk",
-            "sha256": "7a64a0d593b2a9ebd2cd2db27a198b59436989da8c4a0bdf4f50ef3dc404c6d1",
-            "size": 26299937
+            "sha256": "471a22534d6b0c7f708c858cc92e3454aff85e18e83e12ea9a2bd05f083d0e70",
+            "size": 26332709
           },
           "manifest": {
             "nativecode": [
               "arm64-v8a"
             ],
-            "versionName": "0.1.0",
-            "versionCode": 2000001,
+            "versionName": "0.2.0",
+            "versionCode": 2000002,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -160,19 +160,19 @@
             ]
           }
         },
-        "0d83d72d09a96f8ce487eb350d37e853d8e1f380d8c9e58e2772a1b038834c52": {
-          "added": 1798704678000,
+        "edad4a96afb372156f1506ce6f06dfbe143c5b13e7df94e06b2c18eb6dd4e954": {
+          "added": 1798816456000,
           "file": {
             "name": "/app-armeabi-v7a-release.apk",
-            "sha256": "0d83d72d09a96f8ce487eb350d37e853d8e1f380d8c9e58e2772a1b038834c52",
-            "size": 23178399
+            "sha256": "edad4a96afb372156f1506ce6f06dfbe143c5b13e7df94e06b2c18eb6dd4e954",
+            "size": 23211171
           },
           "manifest": {
             "nativecode": [
               "armeabi-v7a"
             ],
-            "versionName": "0.1.0",
-            "versionCode": 1000001,
+            "versionName": "0.2.0",
+            "versionCode": 1000002,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35
@@ -213,12 +213,12 @@
             ]
           }
         },
-        "7a44f82577c6cccf339fa4a40f435c0c66947b617f02ed99b49fec0d00f89fd5": {
-          "added": 1798704679000,
+        "84388767e5213dd10558f5bc5f37e88b6262541c1fcda229eb7ee404767f91b5": {
+          "added": 1798816457000,
           "file": {
             "name": "/app-universal-release.apk",
-            "sha256": "7a44f82577c6cccf339fa4a40f435c0c66947b617f02ed99b49fec0d00f89fd5",
-            "size": 78466253
+            "sha256": "84388767e5213dd10558f5bc5f37e88b6262541c1fcda229eb7ee404767f91b5",
+            "size": 78499021
           },
           "manifest": {
             "nativecode": [
@@ -230,8 +230,8 @@
               "x86",
               "x86_64"
             ],
-            "versionName": "0.1.0",
-            "versionCode": 1,
+            "versionName": "0.2.0",
+            "versionCode": 2,
             "usesSdk": {
               "minSdkVersion": 26,
               "targetSdkVersion": 35

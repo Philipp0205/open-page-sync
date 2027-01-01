@@ -1,6 +1,6 @@
 {
   "repo": {
-    "timestamp": 1798704680000,
+    "timestamp": 1798816457000,
     "version": 20002,
     "name": "open-page-sync",
     "icon": "icon.png",
@@ -17,16 +17,16 @@
       "categories": [
         "Multimedia"
       ],
-      "suggestedVersionCode": "3000001",
+      "suggestedVersionCode": "3000002",
       "description": "photograph a page of a paper book or e-reader, and the app finds that spot\nin your own audiobook file.\n\nthe audiobook is transcribed once on the device, the photo is read with ocr\nand matched against the transcript. everything runs on the device: no\nserver, no account.",
       "issueTracker": "https://github.com/Philipp0205/open-page-sync/issues",
       "license": "Apache-2.0",
       "name": "open-page-sync",
       "sourceCode": "https://github.com/Philipp0205/open-page-sync",
       "summary": "jump your audiobook to the page you are reading",
-      "added": 1798704678000,
+      "added": 1798816455000,
       "packageName": "org.openpagesync.app",
-      "lastUpdated": 1798704680000,
+      "lastUpdated": 1798816457000,
       "localized": {
         "en-US": {
           "icon": "icon_am4pHAX51Bi4vGVs0jBrDLR2K7CDmMtKdQ2wl6jmiM8=.png"
@@ -37,9 +37,9 @@
   "packages": {
     "org.openpagesync.app": [
       {
-        "added": 1798704680000,
+        "added": 1798816457000,
         "apkName": "app-x86_64-release.apk",
-        "hash": "3e3ed60f17e383948c7af749333a262e32c3aec19fa75552ceaab377248fe703",
+        "hash": "19d7f4548e2fbc823f0b9f58c9aaa7ac0c4985cf30fd51c709e206aca1bbfeba",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "nativecode": [
@@ -48,7 +48,7 @@
         "packageName": "org.openpagesync.app",
         "sig": "02eaa4560a70138d65aa1a345b67520e",
         "signer": "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf",
-        "size": 27001830,
+        "size": 27034602,
         "targetSdkVersion": 35,
         "uses-permission": [
           [
@@ -88,13 +88,13 @@
             null
           ]
         ],
-        "versionCode": 3000001,
-        "versionName": "0.1.0"
+        "versionCode": 3000002,
+        "versionName": "0.2.0"
       },
       {
-        "added": 1798704678000,
+        "added": 1798816455000,
         "apkName": "app-arm64-v8a-release.apk",
-        "hash": "7a64a0d593b2a9ebd2cd2db27a198b59436989da8c4a0bdf4f50ef3dc404c6d1",
+        "hash": "471a22534d6b0c7f708c858cc92e3454aff85e18e83e12ea9a2bd05f083d0e70",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "nativecode": [
@@ -103,7 +103,7 @@
         "packageName": "org.openpagesync.app",
         "sig": "02eaa4560a70138d65aa1a345b67520e",
         "signer": "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf",
-        "size": 26299937,
+        "size": 26332709,
         "targetSdkVersion": 35,
         "uses-permission": [
           [
@@ -143,13 +143,13 @@
             null
           ]
         ],
-        "versionCode": 2000001,
-        "versionName": "0.1.0"
+        "versionCode": 2000002,
+        "versionName": "0.2.0"
       },
       {
-        "added": 1798704678000,
+        "added": 1798816456000,
         "apkName": "app-armeabi-v7a-release.apk",
-        "hash": "0d83d72d09a96f8ce487eb350d37e853d8e1f380d8c9e58e2772a1b038834c52",
+        "hash": "edad4a96afb372156f1506ce6f06dfbe143c5b13e7df94e06b2c18eb6dd4e954",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "nativecode": [
@@ -158,7 +158,7 @@
         "packageName": "org.openpagesync.app",
         "sig": "02eaa4560a70138d65aa1a345b67520e",
         "signer": "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf",
-        "size": 23178399,
+        "size": 23211171,
         "targetSdkVersion": 35,
         "uses-permission": [
           [
@@ -198,13 +198,13 @@
             null
           ]
         ],
-        "versionCode": 1000001,
-        "versionName": "0.1.0"
+        "versionCode": 1000002,
+        "versionName": "0.2.0"
       },
       {
-        "added": 1798704679000,
+        "added": 1798816457000,
         "apkName": "app-universal-release.apk",
-        "hash": "7a44f82577c6cccf339fa4a40f435c0c66947b617f02ed99b49fec0d00f89fd5",
+        "hash": "84388767e5213dd10558f5bc5f37e88b6262541c1fcda229eb7ee404767f91b5",
         "hashType": "sha256",
         "minSdkVersion": 26,
         "nativecode": [
@@ -219,7 +219,7 @@
         "packageName": "org.openpagesync.app",
         "sig": "02eaa4560a70138d65aa1a345b67520e",
         "signer": "d3b2614d334a70562e76696045255e57be7b9432f3bdd8b9e6858ea99e3929cf",
-        "size": 78466253,
+        "size": 78499021,
         "targetSdkVersion": 35,
         "uses-permission": [
           [
@@ -259,8 +259,8 @@
             null
           ]
         ],
-        "versionCode": 1,
-        "versionName": "0.1.0"
+        "versionCode": 2,
+        "versionName": "0.2.0"
       }
     ]
   }
