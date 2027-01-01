@@ -50,11 +50,15 @@ data class SyncUiState(
     val step: SyncStep = SyncStep.Camera,
     val player: PlayerView = PlayerView.NoAccess,
     val message: String? = null,
+    /** the user chose "Use another player" (external media session) instead of the built-in player */
+    val useExternal: Boolean = false,
 )
 
 enum class CameraPermission { ASK, GRANTED, DENIED }
 
 class SyncActions(
+    val onUseExternal: () -> Unit = {},
+    val onUseBuiltIn: () -> Unit = {},
     val onBack: () -> Unit = {},
     val onOpenListenerSettings: () -> Unit = {},
     val onSkipOnboarding: () -> Unit = {},
@@ -122,11 +126,11 @@ fun SyncScreen(
 
 @Composable
 internal fun OnboardingContent(actions: SyncActions) =
-    OnboardingContent(actions.onOpenListenerSettings, actions.onSkipOnboarding)
+    OnboardingContent(actions.onOpenListenerSettings, actions.onSkipOnboarding, actions.onUseBuiltIn)
 
 /** The notification access explanation; [onSkip] null hides the "Continue without" button. */
 @Composable
-internal fun OnboardingContent(onOpenListenerSettings: () -> Unit, onSkip: (() -> Unit)?) {
+internal fun OnboardingContent(onOpenListenerSettings: () -> Unit, onSkip: (() -> Unit)?, onUseBuiltIn: (() -> Unit)? = null) {
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Text("Connect your audiobook player", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 16.dp))
         Text(
@@ -143,6 +147,7 @@ internal fun OnboardingContent(onOpenListenerSettings: () -> Unit, onSkip: (() -
         Text("In the next screen, switch on open-page-sync, then come back.", style = MaterialTheme.typography.bodyMedium)
         Button(onClick = onOpenListenerSettings, modifier = Modifier.fillMaxWidth()) { Text("Open notification access settings") }
         if (onSkip != null) OutlinedButton(onClick = onSkip, modifier = Modifier.fillMaxWidth()) { Text("Continue without") }
+        if (onUseBuiltIn != null) TextButton(onClick = onUseBuiltIn, modifier = Modifier.fillMaxWidth()) { Text("Use built-in player instead") }
     }
 }
 
@@ -180,6 +185,12 @@ private fun CameraContent(state: SyncUiState, permission: CameraPermission, acti
                 )
                 Button(onClick = actions.onOpenAppSettings) { Text("Open app settings") }
                 OutlinedButton(onClick = actions.onPickImage) { Text("Pick image") }
+            }
+        }
+        if (state.player is PlayerView.BuiltIn || state.player == PlayerView.BuiltInIdle) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(bottom = 8.dp)) {
+                Text("Jumps use the built-in player.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
+                TextButton(onClick = actions.onUseExternal) { Text("Use another player") }
             }
         }
         if (state.player == PlayerView.NoAccess) {
@@ -234,7 +245,9 @@ private fun MessageContent(title: String, body: String, primary: Pair<String, ()
 
 @Composable
 private fun ResultContent(state: SyncUiState, result: SyncStep.Result, actions: SyncActions) {
-    val active = state.player as? PlayerView.Active
+    val audioMs = state.player.bookMs
+    val canJump = audioMs != null || state.player == PlayerView.BuiltInIdle
+    val builtIn = state.player is PlayerView.BuiltIn || state.player == PlayerView.BuiltInIdle
     LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item { PlayerSummary(state.player, result.candidates.first(), actions) }
         item {
@@ -243,7 +256,7 @@ private fun ResultContent(state: SyncUiState, result: SyncStep.Result, actions: 
                 style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp),
             )
         }
-        itemsIndexed(result.candidates) { i, c -> CandidateCard(i, c, active, actions) }
+        itemsIndexed(result.candidates) { i, c -> CandidateCard(i, c, audioMs, canJump, builtIn, actions) }
         item {
             OutlinedButton(onClick = actions.onRetake, modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp)) { Text("Take another photo") }
         }
@@ -263,6 +276,27 @@ private fun PlayerSummary(player: PlayerView, best: Candidate, actions: SyncActi
                     Text(Format.deltaText(best.bookMs, player.position.bookMs), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
                     Text(describePlayer(player), style = MaterialTheme.typography.bodySmall)
                     TextButton(onClick = actions.onRefreshPlayer) { Text("Refresh audio position") }
+                    TextButton(onClick = actions.onUseBuiltIn) { Text("Use built-in player") }
+                }
+                is PlayerView.BuiltIn -> {
+                    Text(
+                        "Audio is at ${Format.clock(player.bookMs)}, page is at ${Format.clock(best.bookMs)}",
+                        style = MaterialTheme.typography.titleMedium,
+                    )
+                    Text(Format.deltaText(best.bookMs, player.bookMs), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Bold)
+                    Text(
+                        "Built-in player, ${if (player.playing) "playing" else "paused"}. Tap Jump here to move it to a match.",
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    TextButton(onClick = actions.onUseExternal) { Text("Use another player") }
+                }
+                PlayerView.BuiltInIdle -> {
+                    Text("Page is at ${Format.clock(best.bookMs)}", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "The built-in player is not playing this book. Jump here opens it at the match.",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    TextButton(onClick = actions.onUseExternal) { Text("Use another player") }
                 }
                 PlayerView.NoAccess -> {
                     Text("Page is at ${Format.clock(best.bookMs)}", style = MaterialTheme.typography.titleMedium)
@@ -271,6 +305,7 @@ private fun PlayerSummary(player: PlayerView, best: Candidate, actions: SyncActi
                         style = MaterialTheme.typography.bodyMedium,
                     )
                     TextButton(onClick = actions.onShowOnboarding) { Text("Set up player access") }
+                    TextButton(onClick = actions.onUseBuiltIn) { Text("Use built-in player") }
                 }
                 PlayerView.NoSession -> {
                     Text("Page is at ${Format.clock(best.bookMs)}", style = MaterialTheme.typography.titleMedium)
@@ -311,7 +346,7 @@ internal fun describePlayer(p: PlayerView.Active): String {
 }
 
 @Composable
-private fun CandidateCard(index: Int, c: Candidate, active: PlayerView.Active?, actions: SyncActions) {
+private fun CandidateCard(index: Int, c: Candidate, audioMs: Long?, canJump: Boolean, builtIn: Boolean, actions: SyncActions) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -322,8 +357,8 @@ private fun CandidateCard(index: Int, c: Candidate, active: PlayerView.Active?, 
                 )
             }
             Text(c.snippet, style = MaterialTheme.typography.bodySmall, maxLines = 3, overflow = TextOverflow.Ellipsis)
-            if (active != null) Text(Format.deltaText(c.bookMs, active.position.bookMs), style = MaterialTheme.typography.labelSmall)
-            TextButton(onClick = { actions.onJump(c) }, enabled = active != null) { Text("Jump audio here") }
+            if (audioMs != null) Text(Format.deltaText(c.bookMs, audioMs), style = MaterialTheme.typography.labelSmall)
+            TextButton(onClick = { actions.onJump(c) }, enabled = canJump) { Text(if (builtIn) "Jump here" else "Jump audio here") }
         }
     }
 }

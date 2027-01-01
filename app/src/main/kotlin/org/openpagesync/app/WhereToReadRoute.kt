@@ -28,6 +28,8 @@ fun WhereToReadRoute(vm: WhereToReadViewModel, onBack: () -> Unit, onScanToRead:
             onBack = onBack,
             onOpenListenerSettings = { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) },
             onRefresh = vm::refresh,
+            onUseExternal = vm::useAnotherPlayer,
+            onUseBuiltIn = vm::useBuiltIn,
             onPickSession = vm::pickSession,
             onEditPageCount = vm::editPageCount,
             onDismissPageDialog = vm::dismissPageDialog,

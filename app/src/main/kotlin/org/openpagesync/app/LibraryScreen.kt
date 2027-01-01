@@ -41,9 +41,14 @@ data class LibraryUiState(
     val importing: String? = null,
     val pendingImport: PendingImport? = null,
     val message: String? = null,
+    /** The built-in player, when a book is loaded in it; drives the mini player bar. */
+    val player: PlayerUiState = PlayerUiState(),
 )
 
 class LibraryActions(
+    val onPlay: (String) -> Unit = {},
+    val onOpenPlayer: () -> Unit = {},
+    val onMiniPlayPause: () -> Unit = {},
     val onAddFile: () -> Unit = {},
     val onAddFolder: () -> Unit = {},
     val onLanguageChange: (Language) -> Unit = {},
@@ -67,7 +72,10 @@ fun LibraryScreen(state: LibraryUiState, actions: LibraryActions) {
         }
     }
 
-    Scaffold(snackbarHost = { SnackbarHost(snackbar) }) { padding ->
+    Scaffold(
+        snackbarHost = { SnackbarHost(snackbar) },
+        bottomBar = { if (state.player.book != null) MiniPlayer(state.player, actions.onOpenPlayer, actions.onMiniPlayPause) },
+    ) { padding ->
         Column(
             Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -127,7 +135,9 @@ private fun BookCard(book: Book, actions: LibraryActions) {
                     LinearProgressIndicator(progress = { book.progress }, modifier = Modifier.fillMaxWidth())
                 else -> {}
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+            androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                if (book.files.isNotEmpty()) TextButton(onClick = { actions.onPlay(book.id) }) { Text("Play") }
                 when (book.status) {
                     TranscriptionStatus.TRANSCRIBING, TranscriptionStatus.WAITING_FOR_MODEL ->
                         TextButton(onClick = { actions.onPause(book.id) }) { Text("Pause") }

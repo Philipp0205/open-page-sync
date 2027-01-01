@@ -12,7 +12,10 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 class MainActivity : ComponentActivity() {
@@ -20,6 +23,7 @@ class MainActivity : ComponentActivity() {
     private val syncVm: SyncViewModel by viewModels()
     private val readVm: WhereToReadViewModel by viewModels()
     private val scanVm: ScanToReadViewModel by viewModels()
+    private val playback by lazy { PlaybackController.get(applicationContext) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,9 +39,17 @@ class MainActivity : ComponentActivity() {
             val syncing by syncVm.isOpen.collectAsStateWithLifecycle()
             val reading by readVm.isOpen.collectAsStateWithLifecycle()
             val scanning by scanVm.isOpen.collectAsStateWithLifecycle()
+            val player by playback.state.collectAsStateWithLifecycle()
+            var showPlayer by rememberSaveable { mutableStateOf(false) }
 
             val actions = remember {
                 LibraryActions(
+                    onPlay = { id ->
+                        LibraryRepository.get(applicationContext).get(id)?.let { playback.open(it, play = true) }
+                        showPlayer = true
+                    },
+                    onOpenPlayer = { showPlayer = true },
+                    onMiniPlayPause = playback::togglePlay,
                     onAddFile = { pickFile.launch(arrayOf("audio/*", "application/octet-stream")) },
                     onAddFolder = { pickFolder.launch(null) },
                     onLanguageChange = vm::setLanguage,
@@ -64,6 +76,20 @@ class MainActivity : ComponentActivity() {
                 } else if (reading) {
                     BackHandler { readVm.close() }
                     WhereToReadRoute(readVm, onBack = readVm::close, onScanToRead = scanVm::open)
+                } else if (showPlayer) {
+                    BackHandler { showPlayer = false }
+                    PlayerScreen(
+                        player,
+                        PlayerActions(
+                            onBack = { showPlayer = false },
+                            onTogglePlay = playback::togglePlay,
+                            onSkipBack = { playback.skip(-Playlist.SKIP_MS) },
+                            onSkipForward = { playback.skip(Playlist.SKIP_MS) },
+                            onSeek = playback::seekToBookMs,
+                            onSpeed = playback::setSpeed,
+                            onSleep = playback::setSleep,
+                        ),
+                    )
                 } else LibraryScreen(state, actions)
             }
         }

@@ -61,4 +61,12 @@ class LibraryScreenshotTest {
     @Test fun transcribing() = shot("library_transcribing", LibraryUiState(books = listOf(effi, waiting, paused, fresh)))
 
     @Test fun done() = shot("library_done", LibraryUiState(books = listOf(alice, failed)))
+
+    @Test fun miniPlayer() = shot(
+        "library_mini_player",
+        LibraryUiState(
+            books = listOf(alice, effi, fresh),
+            player = PlayerUiState(alice, 31 * 60_000L, playing = true, fileName = "alice.m4b"),
+        ),
+    )
 }

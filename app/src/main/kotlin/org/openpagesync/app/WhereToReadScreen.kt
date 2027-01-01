@@ -45,6 +45,8 @@ data class WhereToReadUiState(
 )
 
 class WhereToReadActions(
+    val onUseExternal: () -> Unit = {},
+    val onUseBuiltIn: () -> Unit = {},
     val onBack: () -> Unit = {},
     val onOpenListenerSettings: () -> Unit = {},
     val onRefresh: () -> Unit = {},
@@ -75,7 +77,17 @@ fun WhereToReadScreen(state: WhereToReadUiState, actions: WhereToReadActions, di
         Column(Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp)) {
             when {
                 !state.transcribed -> NotTranscribed()
-                state.player == PlayerView.NoAccess -> OnboardingContent(actions.onOpenListenerSettings, null)
+                state.player == PlayerView.NoAccess -> OnboardingContent(actions.onOpenListenerSettings, null, actions.onUseBuiltIn)
+                state.player == PlayerView.BuiltInIdle -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    Text("Not playing this book", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(top = 16.dp))
+                    Text(
+                        "Start this book in the built-in player from the library (paused is fine), then refresh. " +
+                            "Nothing is read from another player unless you choose it.",
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                    Button(onClick = actions.onRefresh, modifier = Modifier.fillMaxWidth()) { Text("Refresh") }
+                    OutlinedButton(onClick = actions.onUseExternal, modifier = Modifier.fillMaxWidth()) { Text("Use another player") }
+                }
                 state.player == PlayerView.NoSession -> Message(
                     "No player is active",
                     "Start your audiobook in your player app (paused is fine), then refresh.",
@@ -132,7 +144,7 @@ private fun PickSession(pick: PlayerView.Pick, actions: WhereToReadActions) {
 
 @Composable
 private fun ResultContent(state: WhereToReadUiState, actions: WhereToReadActions) {
-    val active = state.player as? PlayerView.Active
+    val active = state.player.bookMs != null
     val r = state.result
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Card(
@@ -140,7 +152,7 @@ private fun ResultContent(state: WhereToReadUiState, actions: WhereToReadActions
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
         ) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (r == null || active == null) {
+                if (r == null || !active) {
                     Text("Reading the player position\u2026", style = MaterialTheme.typography.titleMedium)
                 } else {
                     Text("Audio is at ${Format.clock(r.bookMs)}", style = MaterialTheme.typography.titleMedium)
@@ -154,7 +166,13 @@ private fun ResultContent(state: WhereToReadUiState, actions: WhereToReadActions
                     } else {
                         Text("Set the page count of your book to see a page estimate.", style = MaterialTheme.typography.bodyMedium)
                     }
-                    Text(describePlayer(active), style = MaterialTheme.typography.bodySmall)
+                    when (val p = state.player) {
+                        is PlayerView.Active -> Text(describePlayer(p), style = MaterialTheme.typography.bodySmall)
+                        is PlayerView.BuiltIn -> Text(
+                            "Built-in player, ${if (p.playing) "playing" else "paused"}.", style = MaterialTheme.typography.bodySmall,
+                        )
+                        else -> {}
+                    }
                 }
             }
         }
@@ -171,7 +189,7 @@ private fun ResultContent(state: WhereToReadUiState, actions: WhereToReadActions
                 )
             }
         }
-        if (r != null && active != null) {
+        if (r != null && active) {
             Button(onClick = actions.onScanToRead, modifier = Modifier.fillMaxWidth()) { Text("Scan to read") }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -180,6 +198,8 @@ private fun ResultContent(state: WhereToReadUiState, actions: WhereToReadActions
                 Text(if (state.pageCount == null) "Set page count" else "Pages: ${state.pageCount}")
             }
         }
+        if (state.player is PlayerView.BuiltIn) TextButton(onClick = actions.onUseExternal) { Text("Use another player") }
+        if (state.player is PlayerView.Active) TextButton(onClick = actions.onUseBuiltIn) { Text("Use built-in player") }
     }
 }
 

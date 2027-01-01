@@ -75,6 +75,8 @@ fun SyncRoute(vm: SyncViewModel, onBack: () -> Unit) {
             onOpenListenerSettings = { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) },
             onSkipOnboarding = vm::skipOnboarding,
             onShowOnboarding = vm::showOnboarding,
+            onUseExternal = vm::useAnotherPlayer,
+            onUseBuiltIn = vm::useBuiltIn,
             onAllowCamera = { askCamera.launch(Manifest.permission.CAMERA) },
             onOpenAppSettings = {
                 context.startActivity(
