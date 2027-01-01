@@ -14,7 +14,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /** Glue between the where-to-read screen and the system. Refreshes on resume (access may have been granted). */
 @Composable
-fun WhereToReadRoute(vm: WhereToReadViewModel, onBack: () -> Unit) {
+fun WhereToReadRoute(vm: WhereToReadViewModel, onBack: () -> Unit, onScanToRead: (bookId: String, bookMs: Long) -> Unit) {
     val context = LocalContext.current
     val state by vm.state.collectAsStateWithLifecycle()
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -32,6 +32,7 @@ fun WhereToReadRoute(vm: WhereToReadViewModel, onBack: () -> Unit) {
             onEditPageCount = vm::editPageCount,
             onDismissPageDialog = vm::dismissPageDialog,
             onSavePageCount = vm::savePageCount,
+            onScanToRead = { vm.scanTarget()?.let { (id, ms) -> onScanToRead(id, ms) } },
         )
     }
     WhereToReadScreen(state, actions)

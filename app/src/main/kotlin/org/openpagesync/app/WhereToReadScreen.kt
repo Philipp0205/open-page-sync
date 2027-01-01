@@ -53,6 +53,7 @@ class WhereToReadActions(
     val onDismissPageDialog: () -> Unit = {},
     /** null clears the page count */
     val onSavePageCount: (Int?) -> Unit = {},
+    val onScanToRead: () -> Unit = {},
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -169,6 +170,9 @@ private fun ResultContent(state: WhereToReadUiState, actions: WhereToReadActions
                     style = MaterialTheme.typography.labelSmall,
                 )
             }
+        }
+        if (r != null && active != null) {
+            Button(onClick = actions.onScanToRead, modifier = Modifier.fillMaxWidth()) { Text("Scan to read") }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = actions.onRefresh) { Text("Refresh") }

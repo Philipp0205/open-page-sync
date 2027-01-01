@@ -14,7 +14,20 @@ data class OcrLine(
     val wordCount get() = text.trim().split(Regex("\\s+")).count { it.isNotEmpty() }
 }
 
-data class OcrPage(val width: Int, val height: Int, val lines: List<OcrLine>)
+/** One OCR word with its bounding box in page pixels. */
+data class OcrWord(
+    val left: Int,
+    val top: Int,
+    val width: Int,
+    val height: Int,
+    val text: String,
+) {
+    val right get() = left + width
+    val bottom get() = top + height
+}
+
+/** [words] is in reading order; empty when the OCR engine only reports lines. */
+data class OcrPage(val width: Int, val height: Int, val lines: List<OcrLine>, val words: List<OcrWord> = emptyList())
 
 /**
  * Optional, conservative page filtering for OCR output with boxes (tesseract TSV).

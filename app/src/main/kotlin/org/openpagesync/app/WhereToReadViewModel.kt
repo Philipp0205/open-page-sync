@@ -37,6 +37,13 @@ class WhereToReadViewModel(app: Application) : AndroidViewModel(app) {
 
     fun close() { _isOpen.value = false }
 
+    /** The book and the player position (book ms) to scan for, when a position has been read. */
+    fun scanTarget(): Pair<String, Long>? {
+        val id = bookId ?: return null
+        val r = _state.value.result ?: return null
+        return id to r.bookMs
+    }
+
     fun pickSession(key: String) {
         pickedKey = key
         refresh()
